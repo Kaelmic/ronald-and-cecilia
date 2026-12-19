@@ -85,6 +85,15 @@
     const mapQuery = CONFIG.venue.mapQuery || (CONFIG.venue.name + ", Malta");
     $("#mapLink").href = CONFIG.venue.mapUrl || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapQuery);
     $("#dirLink").href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(mapQuery);
+    const wazeLink = $("#wazeLink");
+
+    if (wazeLink) {
+        wazeLink.href =
+            "https://waze.com/ul?q=" +
+            encodeURIComponent(mapQuery) +
+            "&navigate=yes";
+    }
+
     let mapLoaded = false;
     const loadMap = () => { if (mapLoaded) return; mapLoaded = true; $("#mapEmbed").src = "https://www.google.com/maps?q=" + encodeURIComponent(mapQuery) + "&output=embed"; };
     (function cal() {
