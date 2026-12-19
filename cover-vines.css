@@ -1,0 +1,230 @@
+/* Decorative cover vines. Adjust colour, opacity and sway duration here. */
+.cover-front {
+    --vine-color: #79558d;
+    --vine-opacity: .65;
+    --vine-sway: 9s;
+}
+
+.cover-vine {
+    position: absolute;
+    width: clamp(100px, 34%, 165px);
+    height: auto;
+    color: var(--vine-color);
+    opacity: var(--vine-opacity);
+    pointer-events: none;
+    z-index: 0;
+    transform-origin: 10% 95%;
+    animation: vine-breeze var(--vine-sway) ease-in-out infinite alternate;
+    animation-play-state: paused;
+}
+
+.vine-top {
+    left: -10px;
+    top: -25px;
+    rotate: 18deg;
+    scale: 1 -1;
+}
+
+.vine-bottom {
+    right: -10px;
+    bottom: -24px;
+    rotate: 198deg;
+    scale: 1 -1;
+    animation-delay: -4s;
+}
+
+.cover-inner {
+    z-index: 1;
+}
+
+.leaf.rest-right .cover-vine {
+    animation-play-state: running;
+}
+
+@keyframes vine-breeze {
+    0% {
+        transform: rotate(-1.5deg) translateX(0)
+    }
+
+    100% {
+        transform: rotate(1.5deg) translateX(2px)
+    }
+}
+
+@media(max-width:480px) {
+    .cover-vine {
+        width: 32%;
+        max-width: 140px
+    }
+
+    .vine-top {
+        top: -15px;
+        left: -9px
+    }
+
+    .vine-bottom {
+        bottom: -15px;
+        right: -9px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .cover-vine {
+        animation: none;
+    }
+}
+
+/* Lush, layered botanical border: ten sprigs around all four edges. */
+.cover-front {
+    --vine-opacity: .67;
+}
+
+.cover-vine {
+    width: clamp(115px, 36%, 180px);
+}
+
+.vine-top-layer {
+    top: -68px;
+    left: 55px;
+    rotate: 74deg;
+    scale: .85 -1;
+    opacity: .38;
+    animation-delay: -2s;
+}
+
+.vine-bottom-layer {
+    bottom: -68px;
+    right: 55px;
+    rotate: 254deg;
+    scale: .85 -1;
+    opacity: .38;
+    animation-delay: -6s;
+}
+
+.vine-left-high {
+    top: 12%;
+    left: -60px;
+    rotate: 5deg;
+    scale: .85 1;
+    animation-delay: -3s;
+}
+
+.vine-left-low {
+    bottom: 8%;
+    left: -58px;
+    rotate: -12deg;
+    scale: .9 1;
+    opacity: .45;
+    animation-delay: -7s;
+}
+
+.vine-right-high {
+    top: 5%;
+    right: -58px;
+    rotate: 168deg;
+    scale: .9 1;
+    opacity: .45;
+    animation-delay: -5s;
+}
+
+.vine-right-low {
+    bottom: 12%;
+    right: -60px;
+    rotate: 185deg;
+    scale: .85 1;
+    animation-delay: -1s;
+}
+
+.vine-top-trail {
+    top: -100px;
+    right: 12%;
+    rotate: 95deg;
+    scale: .8 1;
+    opacity: .48;
+    animation-delay: -4s;
+}
+
+.vine-bottom-trail {
+    bottom: -100px;
+    left: 12%;
+    rotate: 275deg;
+    scale: .8 1;
+    opacity: .48;
+    animation-delay: -8s;
+}
+
+@media(max-width:480px) {
+    .cover-vine {
+        width: 36%;
+        max-width: 160px;
+    }
+
+    .vine-left-high,
+    .vine-left-low {
+        left: -48px;
+    }
+
+    .vine-right-high,
+    .vine-right-low {
+        right: -48px;
+    }
+
+    .vine-top-layer {
+        left: 32px;
+        top: -62px;
+    }
+
+    .vine-bottom-layer {
+        right: 32px;
+        bottom: -62px;
+    }
+
+    .vine-top-trail {
+        top: -80px;
+    }
+
+    .vine-bottom-trail {
+        bottom: -80px;
+    }
+}
+
+/* Extra overlapping sprigs form a fuller canopy across the top. */
+.vine-top-full-a {
+    top: -100px;
+    left: 2%;
+    rotate: 65deg;
+    scale: .9 -1;
+    opacity: .55;
+    animation-delay: -2s;
+}
+
+.vine-top-full-b {
+    top: -105px;
+    left: 28%;
+    rotate: 100deg;
+    scale: .85 1;
+    opacity: .5;
+    animation-delay: -6s;
+}
+
+.vine-top-full-c {
+    top: -90px;
+    right: 5%;
+    rotate: 110deg;
+    scale: .9 1;
+    opacity: .58;
+    animation-delay: -3s;
+}
+
+.vine-top-full-d {
+    top: -35px;
+    right: -20px;
+    rotate: 165deg;
+    scale: .8 1;
+    opacity: .5;
+    animation-delay: -7s;
+}
+
+.intro-cover .cover-vine {
+    animation-play-state: running;
+}

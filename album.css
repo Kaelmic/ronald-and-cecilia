@@ -1,0 +1,1002 @@
+/* Album pages: modern violet wedding stationery.
+   Everything here is scoped to .book, so the envelope, the opening cover and the invitation (loading.css) are untouched,
+   and the page-turn, arrows and folios (script.js) keep working exactly as before.
+   Load this file LAST (after cover-vines.css).
+
+   Colours come from the existing violet variables, so light and dark mode both follow along. */
+
+.book {
+    --hl: color-mix(in srgb, var(--ink-soft) 26%, transparent);          /* hairlines */
+    --hl-strong: color-mix(in srgb, var(--hand) 55%, transparent);
+    --serif: Fraunces, Georgia, "Times New Roman", serif;
+    --sans: Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --script: "Great Vibes", "Reenie Beanie", cursive;
+}
+
+/* ---------- Paper: flat, quiet, a soft shadow only where the pages meet the spine ---------- */
+.book::before { border-radius: 4px; }
+.book::after { border-radius: 3px 7px 7px 3px; }
+.book .cast-r { border-radius: 0 4px 4px 0; }
+.book .cast-l { border-radius: 4px 0 0 4px; }
+
+.book .face { border-radius: 0 4px 4px 0; }
+.book .face.back { border-radius: 4px 0 0 4px; }
+
+/* No punched holes. */
+.book .face.page::before { display: none; }
+
+.book .face.page::after {
+    inset: 0 auto 0 0;
+    width: 60px;
+    background: linear-gradient(90deg, rgba(48, 27, 64, .16), rgba(48, 27, 64, .05) 45%, transparent);
+    box-shadow: inset 1px 0 0 var(--edge);
+}
+
+.book .face.back.page::after {
+    inset: 0 0 0 auto;
+    left: auto;
+    right: 0;
+    background: linear-gradient(270deg, rgba(48, 27, 64, .16), rgba(48, 27, 64, .05) 45%, transparent);
+    box-shadow: inset -1px 0 0 var(--edge);
+}
+
+.book .scroll {
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink);
+}
+
+.book .face.page>.scroll,
+.book .face.back.page>.scroll {
+    padding-top: 52px;
+}
+
+/* ---------- Page headings: small tracked label, script title, one hairline ---------- */
+.book .eyebrow {
+    margin: 4px 0 6px;
+    text-align: center;
+    font: 600 10.5px/1.4 var(--sans);
+    letter-spacing: .34em;
+    text-transform: uppercase;
+    color: var(--hand);
+}
+
+.book .eyebrow::before,
+.book .eyebrow::after {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    height: 1px;
+    margin: 0 12px;
+    vertical-align: middle;
+    background: currentColor;
+    opacity: .45;
+}
+
+.book .scroll h2 {
+    margin: 0;
+    text-align: center;
+    font-family: var(--script);
+    font-weight: 400;
+    font-size: clamp(48px, 7vw, 62px);
+    line-height: 1.12;
+    color: var(--hand);
+}
+
+.book .scroll h2::after {
+    content: "";
+    display: block;
+    width: 38px;
+    height: 1px;
+    margin: 20px auto 0;
+    background: var(--hl-strong);
+}
+
+.book .lede {
+    max-width: 30ch;
+    margin: 18px auto .9rem;
+    text-align: center;
+    font: italic 400 17px/1.6 var(--serif);
+    color: var(--ink-soft);
+}
+
+.book .scroll h3 {
+    margin: 40px 0 14px;
+    text-align: center;
+    font: italic 400 22px/1.25 var(--serif);
+    color: var(--ink);
+}
+
+/* ---------- Chapter one: the story, as framed prints ---------- */
+.book .moments {
+    gap: 58px;
+    margin-top: 36px;
+}
+
+/* Roman numerals carry on from the first story page to the second. */
+.book { counter-reset: moment; }
+
+.book .moment {
+    counter-increment: moment;
+    gap: 20px;
+}
+
+.book .moment::before {
+    content: counter(moment, upper-roman);
+    justify-self: center;
+    font: italic 400 15px/1 var(--serif);
+    letter-spacing: .3em;
+    padding-left: .3em;
+    color: var(--hand);
+}
+
+.book .moment-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+    align-items: start;
+    padding: 6px 6px 0;
+}
+
+.book .moment .moment-photos .polaroid:nth-child(n) {
+    position: static;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    rotate: none;
+    justify-self: stretch;
+}
+
+.book .moment .moment-photos .polaroid:nth-child(2) {
+    margin-top: 38px;
+}
+
+.book .moment .moment-photos .polaroid:nth-child(2) figcaption {
+    display: none;
+}
+
+.book .polaroid .tape {
+    display: none;
+}
+
+.book .ph-img,
+.book .ph {
+    aspect-ratio: 4 / 5;
+    outline: 1px solid var(--hl);
+    outline-offset: 6px;
+}
+
+.book .polaroid figcaption {
+    padding-top: 18px;
+    text-align: left;
+    font: 600 10px/1.4 var(--sans);
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--hand);
+}
+
+.book .ph {
+    background: color-mix(in srgb, var(--ph-a) 70%, var(--paper));
+    font-size: 10px;
+    letter-spacing: .14em;
+}
+
+.book .moment .moment-text:nth-child(n) {
+    justify-self: center;
+    max-width: 30ch;
+    margin: 8px auto 0;
+    text-align: center;
+    font: 400 16px/1.7 var(--serif);
+    color: var(--ink-soft);
+}
+
+/* ---------- Chapter two: the day ---------- */
+.book .facts {
+    grid-template-columns: 5.4rem 1fr;
+    gap: 0;
+    margin: 30px 0 4px;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--hl);
+    border-radius: 0;
+}
+
+.book .facts dt,
+.book .facts dd {
+    padding: 17px 0;
+    border-bottom: 1px solid var(--hl);
+    margin: 0;
+}
+
+.book .facts dt {
+    font: 600 10px/1.5 var(--sans);
+    letter-spacing: .22em;
+    color: var(--hand);
+    padding-top: 22px;
+}
+
+.book .facts dd {
+    font: 400 16px/1.55 var(--serif);
+    color: var(--ink);
+}
+
+.book .facts dd strong {
+    font-weight: 500;
+}
+
+.book .facts .big {
+    font: 400 19px/1.35 var(--serif);
+}
+
+/* The schedule becomes a simple timeline instead of a film strip. */
+.book .strip {
+    background: none;
+    color: inherit;
+    border-radius: 0;
+    padding: 0 0 0 4px;
+}
+
+.book .strip::before,
+.book .strip::after {
+    display: none;
+}
+
+.book .strip ol {
+    display: block;
+    padding: 4px 0 0;
+}
+
+.book .strip li {
+    position: relative;
+    padding: 0 0 26px 30px;
+    border: 0;
+}
+
+.book .strip li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .42em;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid var(--hand);
+    background: var(--paper);
+}
+
+.book .strip li::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 1.5em;
+    bottom: -.35em;
+    width: 1px;
+    background: var(--hl);
+}
+
+.book .strip li:last-child {
+    padding-bottom: 0;
+}
+
+.book .strip li:last-child::after {
+    display: none;
+}
+
+.book .strip .t {
+    font: 600 10px/1.5 var(--sans);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--hand);
+}
+
+.book .strip .w {
+    margin-top: 3px;
+    font: 400 18px/1.3 var(--serif);
+    color: var(--ink);
+}
+
+.book .actions {
+    margin-top: 32px;
+    gap: 12px;
+}
+
+/* ---------- Chapter three: the countdown, as a watch dial ----------
+   Days sit inside a ticked dial with a small dot that circles it once a minute;
+   hours : minutes : seconds read along a single line below. */
+.book .mounts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin: 40px 0 26px;
+    border: 0;
+}
+
+.book .mount {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border: 0;
+    color: var(--ink);
+}
+
+.book .mount:nth-child(odd) { border-right: 0; }
+
+/* The dial */
+.book .mount:first-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    align-content: center;
+    width: min(100%, 290px);
+    aspect-ratio: 1;
+    margin-bottom: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--hl-strong);
+    background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--hand) 9%, transparent), transparent 70%);
+}
+
+/* minute ticks around the rim */
+.book .mount:first-child::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from -.4deg, var(--hl-strong) 0 .8deg, transparent .8deg 6deg);
+    -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+    mask: radial-gradient(circle closest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+}
+
+/* inner ring, and the dot that travels round it once a minute */
+.book .mount:first-child::after {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 22px;
+    border-radius: 50%;
+    border: 1px solid var(--hl);
+    background: radial-gradient(circle at 50% -1px, var(--hand) 0 3.5px, transparent 4.5px);
+    animation: dial-orbit 60s linear infinite;
+}
+
+@keyframes dial-orbit { to { rotate: 360deg; } }
+
+.book .mount:first-child .num {
+    font-weight: 300;
+    font-size: clamp(4.4rem, 17vw, 6.2rem);
+    letter-spacing: -.02em;
+}
+
+.book .mount:first-child .unit {
+    margin-top: 14px;
+}
+
+/* hours : minutes : seconds */
+.book .mount:nth-child(n+2) {
+    padding-top: 6px;
+    border-top: 1px solid var(--hl);
+}
+
+.book .mount:nth-child(n+2) .num {
+    font-weight: 300;
+    font-size: clamp(2.3rem, 9vw, 3.1rem);
+}
+
+.book .mount:nth-child(n+2) .unit {
+    margin-top: 10px;
+    font-size: 9.5px;
+}
+
+.book .mount:nth-child(4)::after { display: none; }
+
+.book .mount:nth-child(2)::after,
+.book .mount:nth-child(3)::after {
+    content: ":";
+    display: block;
+    position: absolute;
+    inset: auto;
+    top: 6px;
+    right: 0;
+    translate: 50% 0;
+    background: none;
+    font: 300 clamp(2.3rem, 9vw, 3.1rem)/1 var(--serif);
+    color: var(--hand);
+    opacity: .5;
+}
+
+.book .cd-note {
+    font: italic 400 16px/1.6 var(--serif);
+    color: var(--ink-soft);
+}
+
+@media (max-height: 680px) {
+    .book .mount:first-child { width: min(100%, 220px); margin-bottom: 26px; }
+    .book .mount:first-child .num { font-size: clamp(3.4rem, 14vw, 4.8rem); }
+    .book .mount:nth-child(n+2) .num,
+    .book .mount:nth-child(2)::after,
+    .book .mount:nth-child(3)::after { font-size: clamp(1.9rem, 8vw, 2.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .book .mount:first-child::after { animation: none; }
+}
+
+/* ---------- Chapter four: RSVP, written on the page rather than boxed in ---------- */
+.book .field {
+    gap: 2px;
+    margin: 0 0 22px;
+}
+
+.book .field>label,
+.book .legend {
+    font: 600 10px/1.5 var(--sans);
+    letter-spacing: .22em;
+    color: var(--hand);
+}
+
+.book .opt {
+    font: italic 400 13px/1 var(--serif);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink-soft);
+}
+
+.book input[type=text],
+.book input[type=email],
+.book input[type=number],
+.book textarea {
+    min-height: 46px;
+    padding: .55rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    font: 400 17px/1.4 var(--serif);
+    color: var(--ink);
+}
+
+.book textarea {
+    padding: .7rem .8rem;
+    border: 1px solid var(--hl);
+    border-bottom-color: var(--line);
+    background: color-mix(in srgb, var(--field) 55%, transparent);
+    line-height: 1.5;
+}
+
+.book input[type=text]:focus,
+.book input[type=email]:focus,
+.book input[type=number]:focus,
+.book textarea:focus {
+    outline: none;
+    border-bottom-color: var(--hand);
+    box-shadow: 0 1px 0 0 var(--hand);
+}
+
+.book input[aria-invalid="true"],
+.book textarea[aria-invalid="true"] {
+    border-bottom-color: var(--err);
+    box-shadow: 0 1px 0 0 var(--err);
+}
+
+.book .choices {
+    gap: 12px;
+}
+
+.book .choice span {
+    min-height: 60px;
+    border: 1px solid var(--hl);
+    border-radius: 0;
+    background: transparent;
+    font: 400 16px/1.3 var(--serif);
+    color: var(--ink);
+    transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.book .choice input:hover+span {
+    border-color: var(--hand);
+}
+
+.book .choice input:checked+span {
+    background: var(--btn);
+    border-color: var(--btn);
+    color: var(--btn-ink);
+}
+
+.book .stepper {
+    grid-template-columns: 50px 1fr 50px;
+}
+
+.book .stepper button {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    font: 300 24px/1 var(--sans);
+    color: var(--hand);
+}
+
+.book .stepper button:first-child,
+.book .stepper button:last-child {
+    border-radius: 0;
+}
+
+.book .stepper input {
+    border-left: 0;
+    border-right: 0;
+    font-size: 19px;
+}
+
+.book .count {
+    font: 400 12px/1 var(--sans);
+    letter-spacing: .06em;
+}
+
+.book .err {
+    font: 400 13px/1.4 var(--sans);
+}
+
+/* ---------- Buttons: small tracked capitals, a hairline, no rounding ---------- */
+.book .btn {
+    min-height: 50px;
+    padding: 14px 28px;
+    border: 1px solid var(--btn);
+    border-radius: 0;
+    background: var(--btn);
+    color: var(--btn-ink);
+    font: 600 11px/1.3 var(--sans);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    text-indent: .22em;
+}
+
+.book .btn:hover {
+    background: var(--btn-hi);
+    border-color: var(--btn-hi);
+}
+
+.book .btn.ghost {
+    background: transparent;
+    border-color: var(--hl-strong);
+    color: var(--ink);
+}
+
+.book .btn.ghost:hover {
+    background: color-mix(in srgb, var(--hand) 10%, transparent);
+    border-color: var(--hand);
+}
+
+.book #rsvpBtn,
+.book #noteBtn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.book .done-box {
+    justify-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.book .done-box .actions {
+    justify-content: center;
+}
+
+.book .stamp {
+    border: 1px solid var(--hand);
+    border-radius: 0;
+    color: var(--hand);
+    rotate: none;
+    padding: .55rem 1.1rem .55rem 1.3rem;
+    font: 600 10.5px/1.2 var(--sans);
+    letter-spacing: .26em;
+}
+
+.book .done-box h3 {
+    margin: 10px 0 0;
+    font-size: 24px;
+}
+
+/* ---------- Chapter five: notes, set like a guest book ---------- */
+.book .notes {
+    gap: 0;
+    margin-top: 4px;
+}
+
+.book .note,
+.book .note:nth-child(even) {
+    max-width: none;
+    margin: 0;
+    padding: 24px 2px 22px;
+    background: none;
+    box-shadow: none;
+    rotate: none;
+    border-top: 1px solid var(--hl);
+}
+
+.book .note:last-child {
+    border-bottom: 1px solid var(--hl);
+}
+
+.book .note .tape {
+    display: none;
+}
+
+.book .note p {
+    font: italic 400 19px/1.5 var(--serif);
+    color: var(--ink);
+}
+
+.book .note p::before {
+    content: "\201C";
+    margin-right: .08em;
+    color: var(--hand);
+}
+
+.book .note p::after {
+    content: "\201D";
+    margin-left: .04em;
+    color: var(--hand);
+}
+
+.book .note footer {
+    justify-content: flex-start;
+    gap: 16px;
+    margin-top: 14px;
+    font: 600 10px/1.4 var(--sans);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+
+.book .wall-state {
+    text-align: center;
+    font: italic 400 16px/1.6 var(--serif);
+}
+
+/* ---------- The last page ---------- */
+.book .face[data-name="thanks"] .scroll {
+    text-align: center;
+}
+
+.book .face[data-name="thanks"] .scroll>.eyebrow {
+    margin-top: auto;
+}
+
+.book .face[data-name="thanks"] .scroll>.btn {
+    align-self: center;
+    margin-bottom: auto;
+}
+
+.book .thanks-sign {
+    margin: 4px 0 34px;
+    text-align: center;
+    font: 400 clamp(46px, 9vw, 62px)/1.15 var(--script);
+    color: var(--hand);
+}
+
+/* ---------- Folio ---------- */
+.book .page-folio {
+    font: italic 400 13px/1 var(--serif);
+    letter-spacing: .1em;
+    color: var(--ink-soft);
+    opacity: .8;
+}
+
+/* Breathing room between the intro line and the forms, and between a label and its choices */
+.book form { margin-top: 34px; }
+.book .field { gap: 6px; }
+.book fieldset.field .legend { margin-bottom: 8px; }
+.book .thanks-sign { word-spacing: .12em; }
+
+/* No fade-in on page text: the pages simply turn, as before. */
+.book .face.page .scroll>*,
+.book .face.page[aria-hidden="false"] .scroll>* {
+    animation: none !important;
+    opacity: 1;
+}
+
+/* Each page scrolls on its own, by touch, wheel or keyboard. */
+.book .face.page>.scroll {
+    overflow-y: auto;
+    overflow-x: hidden;
+    touch-action: pan-y pinch-zoom;
+    pointer-events: auto;
+}
+
+.book .face.page::after {
+    pointer-events: none;
+}
+
+/* ---------- Map page ---------- */
+.book .map-frame {
+    margin: 32px 6px 0;
+}
+
+.book .map-view {
+    position: relative;
+    aspect-ratio: 6 / 7;
+    outline: 1px solid var(--hl);
+    outline-offset: 6px;
+    background: color-mix(in srgb, var(--ph-a) 70%, var(--paper));
+    overflow: hidden;
+}
+
+.book .map-view iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;                 /* swipes and scrolling pass through; the buttons open the full map */
+    filter: grayscale(.5) contrast(.95);
+}
+
+.book .map-view::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: rgba(116, 82, 141, .2);   /* a veil of violet over the map */
+    mix-blend-mode: multiply;
+}
+
+.book .map-frame figcaption {
+    padding-top: 20px;
+    text-align: center;
+    font: italic 400 15px/1.5 var(--serif);
+    color: var(--ink-soft);
+}
+
+/* The album simply appears when the invitation ends: no sliding or scaling of page 1, and no swipe nudge. */
+.book,
+.book.ready {
+    transform: none;
+}
+
+.book-viewport.swipe-nudge {
+    animation: none;
+}
+
+/* Rounded, modern controls */
+.book .btn,
+.book .btn-foil,
+.book .enter-album {
+    border-radius: 14px;
+}
+
+.book .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    max-width: 100%;
+    padding: 12px 20px;
+    font: 600 14px/1.35 var(--sans);
+    letter-spacing: .015em;
+    text-transform: none;
+    text-indent: 0;
+    text-align: center;
+    white-space: normal;
+    transition: background .2s ease, border-color .2s ease,
+                box-shadow .2s ease;
+}
+
+.book .btn:focus-visible {
+    outline: 2px solid var(--hand);
+    outline-offset: 3px;
+}
+
+.book .btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.book input[type=text],
+.book input[type=email],
+.book input[type=number],
+.book textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--hl-strong);
+    border-radius: 12px;
+    background: var(--field);
+    font: 400 15px/1.5 var(--sans);
+}
+
+.book input[type=text]:focus,
+.book input[type=email]:focus,
+.book input[type=number]:focus,
+.book textarea:focus {
+    border-color: var(--hand);
+    box-shadow: 0 0 0 3px
+        color-mix(in srgb, var(--hand) 14%, transparent);
+}
+
+.book input[aria-invalid=true],
+.book textarea[aria-invalid=true] {
+    border-color: var(--err);
+    box-shadow: 0 0 0 2px
+        color-mix(in srgb, var(--err) 14%, transparent);
+}
+
+.book .choice span {
+    border-radius: 14px;
+    font: 600 14px/1.4 var(--sans);
+    letter-spacing: .01em;
+}
+
+.book .stepper {
+    border: 1px solid var(--hl-strong);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--field);
+}
+
+.book .stepper button {
+    border: 0;
+    background: transparent;
+}
+
+.book .stepper input[type=number] {
+    border: 0;
+    border-inline: 1px solid var(--hl);
+    border-radius: 0;
+    text-align: center;
+}
+
+.book .stamp {
+    border-radius: 999px;
+}
+
+/* Message toolbar */
+.book .face[data-name=messages] .scroll > .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 10px;
+    margin: 16px 0 24px;
+}
+
+.book .face[data-name=messages] .scroll > .actions .btn {
+    flex: 1 1 120px;
+    width: auto;
+    min-width: 0;
+}
+
+/* Hide the toolbar while Save and Cancel are available */
+.book .face[data-name=messages]:has(#noteForm:not([hidden]))
+.scroll > .actions {
+    display: none;
+}
+
+.book #myNoteInfo {
+    max-width: none;
+    margin: 18px 0 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--hl);
+    border-radius: 16px;
+    background: var(--field);
+    text-align: left;
+    font: 400 14px/1.6 var(--sans);
+}
+
+/* Aligned form buttons */
+.book #noteForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 10px;
+    align-items: stretch;
+}
+
+.book #noteForm > .field,
+.book #noteStatus {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.book #noteForm > .field {
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.book #noteForm .field > label {
+    color: var(--ink);
+    font: 600 13px/1.4 var(--sans);
+    letter-spacing: .015em;
+    text-transform: none;
+}
+
+.book #noteForm textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.book #noteForm .count {
+    text-align: right;
+    margin-top: 2px;
+}
+
+.book #noteForm > #noteBtn,
+.book #noteForm > #cancelNoteEdit {
+    width: 100%;
+    min-width: 0;
+    margin: 10px 0 0;
+}
+
+.book #noteForm:has(#cancelNoteEdit[hidden]) > #noteBtn {
+    grid-column: 1 / -1;
+}
+
+/* Softer note cards */
+.book .face[data-name=messages] .scroll > h3 {
+    text-align: left;
+    font: 600 17px/1.4 var(--sans);
+    margin: 28px 0 14px;
+}
+
+.book .face[data-name=messages] .notes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+}
+
+.book .face[data-name=messages] .note,
+.book .face[data-name=messages] .note:nth-child(even) {
+    min-width: 0;
+    margin: 0;
+    padding: 20px;
+    border: 1px solid var(--hl);
+    border-radius: 20px;
+    background: var(--field);
+    box-shadow: 0 4px 16px rgb(35 20 48 / 5%);
+    overflow-wrap: anywhere;
+}
+
+.book .face[data-name=messages] .note > p:first-of-type {
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.book .face[data-name=messages] .note footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 12px;
+    margin-top: 16px;
+    font: 500 12px/1.5 var(--sans);
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* Your-note badge */
+.book .face[data-name=messages] .note > p:last-child {
+    display: inline-flex;
+    margin: 14px 0 0;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--paper-2);
+    color: var(--ink-soft);
+    font: 600 11px/1.5 var(--sans);
+}
+
+.book .face[data-name=messages] .note > p:last-child::before,
+.book .face[data-name=messages] .note > p:last-child::after {
+    content: none;
+}
+
+@media (max-width: 380px) {
+    .book #noteForm {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .book .btn {
+        transition: none;
+    }
+}

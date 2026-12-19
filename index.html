@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <style>
+    :root {
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+  </style>
+  <title>Cecilia &amp; Ronald Wedding Album</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="theme-color" content="#654381">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Reenie+Beanie&family=Great+Vibes&display=swap"
+    rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+  <link href="loading.css" rel="stylesheet">
+  <link href="responsive.css" rel="stylesheet">
+  <link href="cover-vines.css" rel="stylesheet">
+  <link href="album.css" rel="stylesheet">
+
+</head>
+
+<body>
+  <noscript>
+    <style>
+      .loader { display: none; }
+      .book { opacity: 1; transform: none; }
+    </style>
+    <p>This album needs JavaScript for page turns and forms. Please enable JavaScript in your browser.</p>
+  </noscript>
+  <!-- TAP-TO-OPEN INTRO: colours and movement are in loading.css. -->
+  <div class="loader invitation-intro" id="loader" role="dialog" aria-modal="true" aria-label="Your wedding invitation">
+    <div class="envelope-scene">
+      <div class="envelope" id="envelope">
+        <div class="invitation-paper">
+          <figure class="developing-print"><div class="developing-image"><img id="introPhoto" src="images/1.jpg" alt="A romantic wedding photograph"><span class="photo-wash" aria-hidden="true"></span></div></figure><div class="invitation-copy">
+          <p class="invite-small">YOU ARE CORDIALLY INVITED</p>
+          <h2 class="invite-names" id="introNames"></h2>
+          <span class="invite-rule" aria-hidden="true"></span>
+          <p class="invite-small">TO CELEBRATE OUR WEDDING</p>
+          <p class="invite-date" data-bind="dateLong"></p>
+          <p class="invite-hand hand">A day made for memories.</p><button class="enter-album" id="enterAlbum" type="button" hidden>Tap here to enter our album</button></div>
+        </div>
+        <div class="env-flap env-top" aria-hidden="true"></div>
+        <div class="env-flap env-bottom" aria-hidden="true"></div>
+        <div class="env-flap env-right" aria-hidden="true"></div>
+        <div class="env-flap env-left" aria-hidden="true"></div>
+        <button class="wax-seal" id="sealOpen" type="button" aria-label="Tap here to open your wedding invitation">
+          <span class="seal-art"><span class="seal-ring"><span class="seal-sprig" aria-hidden="true">❦</span><span class="seal-initials" id="devMono"></span></span></span>
+        </button>
+      </div>
+      <p class="tap-prompt" id="tapPrompt">Tap the seal to open</p>
+      <p class="invitation-status" id="introStatus" role="status">A little invitation, just for you.</p>
+    </div>
+  </div>
+
+<main class="shell" id="shell">
+    <div class="book-viewport" id="bookViewport" aria-label="Wedding album spread">
+      <div class="book" id="book">
+
+        <section class="leaf" data-name="cover" data-title="Cover" aria-label="Cover">
+          <div class="face front cover-front">
+<svg class="cover-vine vine-top" viewBox="0 0 180 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <g class="vine-stem" stroke="currentColor" stroke-width=".9" stroke-linecap="round">
+  <path d="M4 292C34 244 9 211 36 173S34 112 57 77 91 40 127 17"/>
+  <path d="M21 245C41 223 55 215 72 211M32 188C14 173 10 156 9 143M40 143C59 127 76 126 86 114M51 92C29 79 25 61 24 48M73 57C96 58 110 50 125 43M94 37C92 24 95 13 101 5"/>
+ </g>
+ <g class="vine-leaves" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width=".65">
+  <path d="M21 245C4 244 0 227 3 214 19 218 25 232 21 245Z"/>
+  <path d="M31 228C39 209 55 204 72 211 63 225 48 231 31 228Z"/>
+  <path d="M32 188C16 190 6 169 9 143 24 153 34 170 32 188Z"/>
+  <path d="M35 171C40 150 56 145 67 147 63 163 50 172 35 171Z"/>
+  <path d="M40 143C47 123 67 116 86 114 78 132 58 143 40 143Z"/>
+  <path d="M43 120C23 111 19 95 23 84 39 88 47 102 43 120Z"/>
+  <path d="M51 92C33 85 23 66 24 48 42 57 53 73 51 92Z"/>
+  <path d="M63 68C66 49 82 40 94 42 90 59 77 68 63 68Z"/>
+  <path d="M73 57C93 43 110 41 125 43 114 57 94 64 73 57Z"/>
+  <path d="M94 37C86 25 93 9 101 5 107 19 103 31 94 37Z"/>
+  <path d="M113 25C122 10 138 8 149 10 142 23 129 28 113 25Z"/>
+ </g>
+ <g stroke="currentColor" stroke-width=".6" opacity=".55"><path d="m127 17 20 17m-4-3 6-1m-13-5 3-5"/><circle cx="150" cy="34" r="2.3"/><circle cx="151" cy="28" r="1.7"/><circle cx="139" cy="18" r="1.8"/></g>
+</svg>
+<svg class="cover-vine vine-bottom" viewBox="0 0 180 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <g class="vine-stem" stroke="currentColor" stroke-width=".9" stroke-linecap="round">
+  <path d="M4 292C34 244 9 211 36 173S34 112 57 77 91 40 127 17"/>
+  <path d="M21 245C41 223 55 215 72 211M32 188C14 173 10 156 9 143M40 143C59 127 76 126 86 114M51 92C29 79 25 61 24 48M73 57C96 58 110 50 125 43M94 37C92 24 95 13 101 5"/>
+ </g>
+ <g class="vine-leaves" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width=".65">
+  <path d="M21 245C4 244 0 227 3 214 19 218 25 232 21 245Z"/>
+  <path d="M31 228C39 209 55 204 72 211 63 225 48 231 31 228Z"/>
+  <path d="M32 188C16 190 6 169 9 143 24 153 34 170 32 188Z"/>
+  <path d="M35 171C40 150 56 145 67 147 63 163 50 172 35 171Z"/>
+  <path d="M40 143C47 123 67 116 86 114 78 132 58 143 40 143Z"/>
+  <path d="M43 120C23 111 19 95 23 84 39 88 47 102 43 120Z"/>
+  <path d="M51 92C33 85 23 66 24 48 42 57 53 73 51 92Z"/>
+  <path d="M63 68C66 49 82 40 94 42 90 59 77 68 63 68Z"/>
+  <path d="M73 57C93 43 110 41 125 43 114 57 94 64 73 57Z"/>
+  <path d="M94 37C86 25 93 9 101 5 107 19 103 31 94 37Z"/>
+  <path d="M113 25C122 10 138 8 149 10 142 23 129 28 113 25Z"/>
+ </g>
+ <g stroke="currentColor" stroke-width=".6" opacity=".55"><path d="m127 17 20 17m-4-3 6-1m-13-5 3-5"/><circle cx="150" cy="34" r="2.3"/><circle cx="151" cy="28" r="1.7"/><circle cx="139" cy="18" r="1.8"/></g>
+</svg>
+            <svg class="cover-vine vine-top-layer" viewBox="0 0 180 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <g class="vine-stem" stroke="currentColor" stroke-width=".9" stroke-linecap="round">
+  <path d="M4 292C34 244 9 211 36 173S34 112 57 77 91 40 127 17"/>
+  <path d="M21 245C41 223 55 215 72 211M32 188C14 173 10 156 9 143M40 143C59 127 76 126 86 114M51 92C29 79 25 61 24 48M73 57C96 58 110 50 125 43M94 37C92 24 95 13 101 5"/>
+ </g>
+ <g class="vine-leaves" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width=".65">
+  <path d="M21 245C4 244 0 227 3 214 19 218 25 232 21 245Z"/>
+  <path d="M31 228C39 209 55 204 72 211 63 225 48 231 31 228Z"/>
+  <path d="M32 188C16 190 6 169 9 143 24 153 34 170 32 188Z"/>
+  <path d="M35 171C40 150 56 145 67 147 63 163 50 172 35 171Z"/>
+  <path d="M40 143C47 123 67 116 86 114 78 132 58 143 40 143Z"/>
+  <path d="M43 120C23 111 19 95 23 84 39 88 47 102 43 120Z"/>
+  <path d="M51 92C33 85 23 66 24 48 42 57 53 73 51 92Z"/>
+  <path d="M63 68C66 49 82 40 94 42 90 59 77 68 63 68Z"/>
+  <path d="M73 57C93 43 110 41 125 43 114 57 94 64 73 57Z"/>
+  <path d="M94 37C86 25 93 9 101 5 107 19 103 31 94 37Z"/>
+  <path d="M113 25C122 10 138 8 149 10 142 23 129 28 113 25Z"/>
+ </g>
+ <g stroke="currentColor" stroke-width=".6" opacity=".55"><path d="m127 17 20 17m-4-3 6-1m-13-5 3-5"/><circle cx="150" cy="34" r="2.3"/><circle cx="151" cy="28" r="1.7"/><circle cx="139" cy="18" r="1.8"/></g>
+</svg>
+<svg class="cover-vine vine-bottom-layer" viewBox="0 0 180 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <g class="vine-stem" stroke="currentColor" stroke-width=".9" stroke-linecap="round">
+  <path d="M4 292C34 244 9 211 36 173S34 112 57 77 91 40 127 17"/>
+  <path d="M21 245C41 223 55 215 72 211M32 188C14 173 10 156 9 143M40 143C59 127 76 126 86 114M51 92C29 79 25 61 24 48M73 57C96 58 110 50 125 43M94 37C92 24 95 13 101 5"/>
+ </g>
+ <g class="vine-leaves" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width=".65">
+  <path d="M21 245C4 244 0 227 3 214 19 218 25 232 21 245Z"/>
+  <path d="M31 228C39 209 55 204 72 211 63 225 48 231 31 228Z"/>
+  <path d="M32 188C16 190 6 169 9 143 24 153 34 170 32 188Z"/>
+  <path d="M35 171C40 150 56 145 67 147 63 163 50 172 35 171Z"/>
+  <path d="M40 143C47 123 67 116 86 114 78 132 58 143 40 143Z"/>
+  <path d="M43 120C23 111 19 95 23 84 39 88 47 102 43 120Z"/>
+  <path d="M51 92C33 85 23 66 24 48 42 57 53 73 51 92Z"/>
+  <path d="M63 68C66 49 82 40 94 42 90 59 77 68 63 68Z"/>
+  <path d="M73 57C93 43 110 41 125 43 114 57 94 64 73 57Z"/>
+  <path d="M94 37C86 25 93 9 101 5 107 19 103 31 94 37Z"/>
+  <path d="M113 25C122 10 138 8 149 10 142 23 129 28 113 25Z"/>
+ </g>
+ <g stroke="currentColor" stroke-width=".6" opacity=".55"><path d="m127 17 20 17m-4-3 6-1m-13-5 3-5"/><circle cx="150" cy="34" r="2.3"/><circle cx="151" cy="28" r="1.7"/><circle cx="139" cy="18" r="1.8"/></g>
+</svg>
+<svg class="cover-vine vine-left-high" viewBox="0 0 180 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <g class="vine-stem" stroke="currentColor" stroke-width=".9" stroke-linecap="round">
+  <path d="M4 292C34 244 9 211 36 173S34 112 57 77 91 40 127 17"/>
+  <path d="M21 245C41 223 55 215 72 211M32 188C14 173 10 156 9 143M40 143C59 127 76 126 86 114M51 92C29 79 25 61 24 48M73 57C96 58 110 50 125 43M94 37C92 24 95 13 101 5"/>
+ </g>
+ <g class="vine-leaves" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width=".65">
+  <path d="M21 245C4 244 0 227 3 214 19 218 25 232 21 245Z"/>
+  <path d="M31 228C39 209 55 204 72 211 63 225 48 231 31 228Z"/>
+  <path d="M32 188C16 190 6 169 9 143 24 153 34 170 32 188Z"/>
+  <path d="M35 171C40 150 56 145 67 147 63 163 50 172 35 171Z"/>
+  <path d="M40 143C47 123 67 116 86 114 78 132 58 143 40 143Z"/>
+  <path d="M43 120C23 111 19 95 23 84 39 88 47 102 43 120Z"/>
+  <path d="M51 92C33 85 23 66 24 48 42 57 53 73 51 92Z"/>
+  <path d="M63 68C66 49 82 40 94 42 90 59 77 68 63 68Z"/>
+  <path d="M73 57C93 43 110 41 125 43 114 57 94 64 73 57Z"/>
+  <path d="M94 37C86 25 93 9 101 5 107 19 103 31 94 37Z"/>
+  <path d="M113 25C122 10 138 8 149 10 142 23 129 28 113 25Z"/>
+ </g>
+ <g stroke="currentColor" stroke-width=".6" opacity=".55"><path d="m127 17 20 17m-4-3 6-1m-13-5 3-5"/><circle cx="150" cy="34" r="2.3"/><circle cx="151" cy="28" r="1.7"/><circle cx="139" cy="18" r="1.8"/></g>
+</svg>
+<svg class="cover-vine vine-left-low" viewBox="0 0 180 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <g class="vine-stem" stroke="currentColor" stroke-width=".9" stroke-linecap="round">
+  <path d="M4 292C34 244 9 211 36 173S34 112 57 77 91 40 127 17"/>
+  <path d="M21 245C41 223 55 215 72 211M32 188C14 173 10 156 9 143M40 143C59 127 76 126 86 114M51 92C29 79 25 61 24 48M73 57C96 58 110 50 125 43M94 37C92 24 95 13 101 5"/>
+ </g>
+ <g class="vine-leaves" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width=".65">
+  <path d="M21 245C4 244 0 227 3 214 19 218 25 232 21 245Z"/>
+  <path d="M31 228C39 209 55 204 72 211 63 225 48 231 31 228Z"/>
+  <path d="M32 188C16 190 6 169 9 143 24 153 34 170 32 188Z"/>
+  <path d="M35 171C40 150 56 145 67 147 63 163 50 172 35 171Z"/>
+  <path d="M40 143C47 123 67 116 86 114 78 132 58 143 40 143Z"/>
+  <path d="M43 120C23 111 19 95 23 84 39 88 47 102 43 120Z"/>
+  <path d="M51 92C33 85 23 66 24 48 42 57 53 73 51 92Z"/>
+  <path d="M63 68C66 49 82 40 94 42 90 59 77 68 63 68Z"/>
+  <path d="M73 57C93 43 110 41 125 43 114 57 94 64 73 57Z"/>
+  <path d="M94 37C86 25 93 9 101 5 107 19 103 31 94 37Z"/>
+  <path d="M113 25C122 10 138 8 149 10 142 23 129 28 113 25Z"/>
+ </g>
+ <g stroke="currentColor" stroke-width=".6" opacity=".55"><path d="m127 17 20 17m-4-3 6-1m-13-5 3-5"/><circle cx="150" cy="34" r="2.3"/><circle cx="151" cy="28" r="1.7"/><circle cx="139" cy="18" r="1.8"/></g>
+</svg>
+<svg class="cover-vine vine-right-high" viewBox="0 0 180 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <g class="vine-stem" stroke="currentColor" stroke-width=".9" stroke-linecap="round">
+  <path d="M4 292C34 244 9 211 36 173S34 112 57 77 91 40 127 17"/>
+  <path d="M21 245C41 223 55 215 72 211M32 188C14 173 10 156 9 143M40 143C59 127 76 126 86 114M51 92C29 79 25 61 24 48M73 57C96 58 110 50 125 43M94 37C92 24 95 13 101 5"/>
+ </g>
+ <g class="vine-leaves" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width=".65">
+  <path d="M21 245C4 244 0 227 3 214 19 218 25 232 21 245Z"/>
+  <path d="M31 228C39 209 55 204 72 211 63 225 48 231 31 228Z"/>
+  <path d="M32 188C16 190 6 169 9 143 24 153 34 170 32 188Z"/>
+  <path d="M35 171C40 150 56 145 67 147 63 163 50 172 35 171Z"/>
+  <path d="M40 143C47 123 67 116 86 114 78 132 58 143 40 143Z"/>
+  <path d="M43 120C23 111 19 95 23 84 39 88 47 102 43 120Z"/>
+  <path d="M51 92C33 85 23 66 24 48 42 57 53 73 51 92Z"/>
+  <path d="M63 68C66 49 82 40 94 42 90 59 77 68 63 68Z"/>
+  <path d="M73 57C93 43 110 41 125 43 114 57 94 64 73 57Z"/>
+  <path d="M94 37C86 25 93 9 101 5 107 19 103 31 94 37Z"/>
+  <path d="M113 25C122 10 138 8 149 10 142 23 129 28 113 25Z"/>
+ </g>
+ <g stroke="currentColor" stroke-width=".6" opacity=".55"><path d="m127 17 20 17m-4-3 6-1m-13-5 3-5"/><circle cx="150" cy="34" r="2.3"/><circle cx="151" cy="28" r="1.7"/><circle cx="139" cy="18" r="1.8"/></g>
+</svg>
+<svg class="cover-vine vine-right-low" viewBox="0 0 180 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <g class="vine-stem" stroke="currentColor" stroke-width=".9" stroke-linecap="round">
+  <path d="M4 292C34 244 9 211 36 173S34 112 57 77 91 40 127 17"/>
+  <path d="M21 245C41 223 55 215 72 211M32 188C14 173 10 156 9 143M40 143C59 127 76 126 86 114M51 92C29 79 25 61 24 48M73 57C96 58 110 50 125 43M94 37C92 24 95 13 101 5"/>
+ </g>
+ <g class="vine-leaves" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width=".65">
+  <path d="M21 245C4 244 0 227 3 214 19 218 25 232 21 245Z"/>
+  <path d="M31 228C39 209 55 204 72 211 63 225 48 231 31 228Z"/>
+  <path d="M32 188C16 190 6 169 9 143 24 153 34 170 32 188Z"/>
+  <path d="M35 171C40 150 56 145 67 147 63 163 50 172 35 171Z"/>
+  <path d="M40 143C47 123 67 116 86 114 78 132 58 143 40 143Z"/>
+  <path d="M43 120C23 111 19 95 23 84 39 88 47 102 43 120Z"/>
+  <path d="M51 92C33 85 23 66 24 48 42 57 53 73 51 92Z"/>
+  <path d="M63 68C66 49 82 40 94 42 90 59 77 68 63 68Z"/>
+  <path d="M73 57C93 43 110 41 125 43 114 57 94 64 73 57Z"/>
+  <path d="M94 37C86 25 93 9 101 5 107 19 103 31 94 37Z"/>
+  <path d="M113 25C122 10 138 8 149 10 142 23 129 28 113 25Z"/>
+ </g>
+ <g stroke="currentColor" stroke-width=".6" opacity=".55"><path d="m127 17 20 17m-4-3 6-1m-13-5 3-5"/><circle cx="150" cy="34" r="2.3"/><circle cx="151" cy="28" r="1.7"/><circle cx="139" cy="18" r="1.8"/></g>
+</svg>
+<svg class="cover-vine vine-top-trail" viewBox="0 0 180 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <g class="vine-stem" stroke="currentColor" stroke-width=".9" stroke-linecap="round">
+  <path d="M4 292C34 244 9 211 36 173S34 112 57 77 91 40 127 17"/>
+  <path d="M21 245C41 223 55 215 72 211M32 188C14 173 10 156 9 143M40 143C59 127 76 126 86 114M51 92C29 79 25 61 24 48M73 57C96 58 110 50 125 43M94 37C92 24 95 13 101 5"/>
+ </g>
+ <g class="vine-leaves" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width=".65">
+  <path d="M21 245C4 244 0 227 3 214 19 218 25 232 21 245Z"/>
+  <path d="M31 228C39 209 55 204 72 211 63 225 48 231 31 228Z"/>
+  <path d="M32 188C16 190 6 169 9 143 24 153 34 170 32 188Z"/>
+  <path d="M35 171C40 150 56 145 67 147 63 163 50 172 35 171Z"/>
+  <path d="M40 143C47 123 67 116 86 114 78 132 58 143 40 143Z"/>
+  <path d="M43 120C23 111 19 95 23 84 39 88 47 102 43 120Z"/>
+  <path d="M51 92C33 85 23 66 24 48 42 57 53 73 51 92Z"/>
+  <path d="M63 68C66 49 82 40 94 42 90 59 77 68 63 68Z"/>
+  <path d="M73 57C93 43 110 41 125 43 114 57 94 64 73 57Z"/>
+  <path d="M94 37C86 25 93 9 101 5 107 19 103 31 94 37Z"/>
+  <path d="M113 25C122 10 138 8 149 10 142 23 129 28 113 25Z"/>
+ </g>
+ <g stroke="currentColor" stroke-width=".6" opacity=".55"><path d="m127 17 20 17m-4-3 6-1m-13-5 3-5"/><circle cx="150" cy="34" r="2.3"/><circle cx="151" cy="28" r="1.7"/><circle cx="139" cy="18" r="1.8"/></g>
+</svg>
+<svg class="cover-vine vine-bottom-trail" viewBox="0 0 180 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <g class="vine-stem" stroke="currentColor" stroke-width=".9" stroke-linecap="round">
+  <path d="M4 292C34 244 9 211 36 173S34 112 57 77 91 40 127 17"/>
+  <path d="M21 245C41 223 55 215 72 211M32 188C14 173 10 156 9 143M40 143C59 127 76 126 86 114M51 92C29 79 25 61 24 48M73 57C96 58 110 50 125 43M94 37C92 24 95 13 101 5"/>
+ </g>
+ <g class="vine-leaves" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width=".65">
+  <path d="M21 245C4 244 0 227 3 214 19 218 25 232 21 245Z"/>
+  <path d="M31 228C39 209 55 204 72 211 63 225 48 231 31 228Z"/>
+  <path d="M32 188C16 190 6 169 9 143 24 153 34 170 32 188Z"/>
+  <path d="M35 171C40 150 56 145 67 147 63 163 50 172 35 171Z"/>
+  <path d="M40 143C47 123 67 116 86 114 78 132 58 143 40 143Z"/>
+  <path d="M43 120C23 111 19 95 23 84 39 88 47 102 43 120Z"/>
+  <path d="M51 92C33 85 23 66 24 48 42 57 53 73 51 92Z"/>
+  <path d="M63 68C66 49 82 40 94 42 90 59 77 68 63 68Z"/>
+  <path d="M73 57C93 43 110 41 125 43 114 57 94 64 73 57Z"/>
+  <path d="M94 37C86 25 93 9 101 5 107 19 103 31 94 37Z"/>
+  <path d="M113 25C122 10 138 8 149 10 142 23 129 28 113 25Z"/>
+ </g>
+ <g stroke="currentColor" stroke-width=".6" opacity=".55"><path d="m127 17 20 17m-4-3 6-1m-13-5 3-5"/><circle cx="150" cy="34" r="2.3"/><circle cx="151" cy="28" r="1.7"/><circle cx="139" cy="18" r="1.8"/></g>
+</svg>
+<svg class="cover-vine vine-top-full-a" viewBox="0 0 180 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <g class="vine-stem" stroke="currentColor" stroke-width=".9" stroke-linecap="round">
+  <path d="M4 292C34 244 9 211 36 173S34 112 57 77 91 40 127 17"/>
+  <path d="M21 245C41 223 55 215 72 211M32 188C14 173 10 156 9 143M40 143C59 127 76 126 86 114M51 92C29 79 25 61 24 48M73 57C96 58 110 50 125 43M94 37C92 24 95 13 101 5"/>
+ </g>
+ <g class="vine-leaves" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width=".65">
+  <path d="M21 245C4 244 0 227 3 214 19 218 25 232 21 245Z"/>
+  <path d="M31 228C39 209 55 204 72 211 63 225 48 231 31 228Z"/>
+  <path d="M32 188C16 190 6 169 9 143 24 153 34 170 32 188Z"/>
+  <path d="M35 171C40 150 56 145 67 147 63 163 50 172 35 171Z"/>
+  <path d="M40 143C47 123 67 116 86 114 78 132 58 143 40 143Z"/>
+  <path d="M43 120C23 111 19 95 23 84 39 88 47 102 43 120Z"/>
+  <path d="M51 92C33 85 23 66 24 48 42 57 53 73 51 92Z"/>
+  <path d="M63 68C66 49 82 40 94 42 90 59 77 68 63 68Z"/>
+  <path d="M73 57C93 43 110 41 125 43 114 57 94 64 73 57Z"/>
+  <path d="M94 37C86 25 93 9 101 5 107 19 103 31 94 37Z"/>
+  <path d="M113 25C122 10 138 8 149 10 142 23 129 28 113 25Z"/>
+ </g>
+ <g stroke="currentColor" stroke-width=".6" opacity=".55"><path d="m127 17 20 17m-4-3 6-1m-13-5 3-5"/><circle cx="150" cy="34" r="2.3"/><circle cx="151" cy="28" r="1.7"/><circle cx="139" cy="18" r="1.8"/></g>
+</svg>
+<svg class="cover-vine vine-top-full-b" viewBox="0 0 180 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <g class="vine-stem" stroke="currentColor" stroke-width=".9" stroke-linecap="round">
+  <path d="M4 292C34 244 9 211 36 173S34 112 57 77 91 40 127 17"/>
+  <path d="M21 245C41 223 55 215 72 211M32 188C14 173 10 156 9 143M40 143C59 127 76 126 86 114M51 92C29 79 25 61 24 48M73 57C96 58 110 50 125 43M94 37C92 24 95 13 101 5"/>
+ </g>
+ <g class="vine-leaves" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width=".65">
+  <path d="M21 245C4 244 0 227 3 214 19 218 25 232 21 245Z"/>
+  <path d="M31 228C39 209 55 204 72 211 63 225 48 231 31 228Z"/>
+  <path d="M32 188C16 190 6 169 9 143 24 153 34 170 32 188Z"/>
+  <path d="M35 171C40 150 56 145 67 147 63 163 50 172 35 171Z"/>
+  <path d="M40 143C47 123 67 116 86 114 78 132 58 143 40 143Z"/>
+  <path d="M43 120C23 111 19 95 23 84 39 88 47 102 43 120Z"/>
+  <path d="M51 92C33 85 23 66 24 48 42 57 53 73 51 92Z"/>
+  <path d="M63 68C66 49 82 40 94 42 90 59 77 68 63 68Z"/>
+  <path d="M73 57C93 43 110 41 125 43 114 57 94 64 73 57Z"/>
+  <path d="M94 37C86 25 93 9 101 5 107 19 103 31 94 37Z"/>
+  <path d="M113 25C122 10 138 8 149 10 142 23 129 28 113 25Z"/>
+ </g>
+ <g stroke="currentColor" stroke-width=".6" opacity=".55"><path d="m127 17 20 17m-4-3 6-1m-13-5 3-5"/><circle cx="150" cy="34" r="2.3"/><circle cx="151" cy="28" r="1.7"/><circle cx="139" cy="18" r="1.8"/></g>
+</svg>
+<svg class="cover-vine vine-top-full-c" viewBox="0 0 180 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <g class="vine-stem" stroke="currentColor" stroke-width=".9" stroke-linecap="round">
+  <path d="M4 292C34 244 9 211 36 173S34 112 57 77 91 40 127 17"/>
+  <path d="M21 245C41 223 55 215 72 211M32 188C14 173 10 156 9 143M40 143C59 127 76 126 86 114M51 92C29 79 25 61 24 48M73 57C96 58 110 50 125 43M94 37C92 24 95 13 101 5"/>
+ </g>
+ <g class="vine-leaves" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width=".65">
+  <path d="M21 245C4 244 0 227 3 214 19 218 25 232 21 245Z"/>
+  <path d="M31 228C39 209 55 204 72 211 63 225 48 231 31 228Z"/>
+  <path d="M32 188C16 190 6 169 9 143 24 153 34 170 32 188Z"/>
+  <path d="M35 171C40 150 56 145 67 147 63 163 50 172 35 171Z"/>
+  <path d="M40 143C47 123 67 116 86 114 78 132 58 143 40 143Z"/>
+  <path d="M43 120C23 111 19 95 23 84 39 88 47 102 43 120Z"/>
+  <path d="M51 92C33 85 23 66 24 48 42 57 53 73 51 92Z"/>
+  <path d="M63 68C66 49 82 40 94 42 90 59 77 68 63 68Z"/>
+  <path d="M73 57C93 43 110 41 125 43 114 57 94 64 73 57Z"/>
+  <path d="M94 37C86 25 93 9 101 5 107 19 103 31 94 37Z"/>
+  <path d="M113 25C122 10 138 8 149 10 142 23 129 28 113 25Z"/>
+ </g>
+ <g stroke="currentColor" stroke-width=".6" opacity=".55"><path d="m127 17 20 17m-4-3 6-1m-13-5 3-5"/><circle cx="150" cy="34" r="2.3"/><circle cx="151" cy="28" r="1.7"/><circle cx="139" cy="18" r="1.8"/></g>
+</svg>
+<svg class="cover-vine vine-top-full-d" viewBox="0 0 180 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <g class="vine-stem" stroke="currentColor" stroke-width=".9" stroke-linecap="round">
+  <path d="M4 292C34 244 9 211 36 173S34 112 57 77 91 40 127 17"/>
+  <path d="M21 245C41 223 55 215 72 211M32 188C14 173 10 156 9 143M40 143C59 127 76 126 86 114M51 92C29 79 25 61 24 48M73 57C96 58 110 50 125 43M94 37C92 24 95 13 101 5"/>
+ </g>
+ <g class="vine-leaves" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width=".65">
+  <path d="M21 245C4 244 0 227 3 214 19 218 25 232 21 245Z"/>
+  <path d="M31 228C39 209 55 204 72 211 63 225 48 231 31 228Z"/>
+  <path d="M32 188C16 190 6 169 9 143 24 153 34 170 32 188Z"/>
+  <path d="M35 171C40 150 56 145 67 147 63 163 50 172 35 171Z"/>
+  <path d="M40 143C47 123 67 116 86 114 78 132 58 143 40 143Z"/>
+  <path d="M43 120C23 111 19 95 23 84 39 88 47 102 43 120Z"/>
+  <path d="M51 92C33 85 23 66 24 48 42 57 53 73 51 92Z"/>
+  <path d="M63 68C66 49 82 40 94 42 90 59 77 68 63 68Z"/>
+  <path d="M73 57C93 43 110 41 125 43 114 57 94 64 73 57Z"/>
+  <path d="M94 37C86 25 93 9 101 5 107 19 103 31 94 37Z"/>
+  <path d="M113 25C122 10 138 8 149 10 142 23 129 28 113 25Z"/>
+ </g>
+ <g stroke="currentColor" stroke-width=".6" opacity=".55"><path d="m127 17 20 17m-4-3 6-1m-13-5 3-5"/><circle cx="150" cy="34" r="2.3"/><circle cx="151" cy="28" r="1.7"/><circle cx="139" cy="18" r="1.8"/></g>
+</svg><div class="cover-inner">
+              <p class="kicker cover-announcement">WE’RE GETTING MARRIED</p>
+              <h1 class="names foil" tabindex="-1"><span data-bind="a"></span><span class="amp">&amp;</span><span
+                  data-bind="b"></span></h1>
+              <p class="cover-dedication">A day for love.<br>A lifetime of us.</p>
+              <p class="cover-date" data-bind="dateShort"></p>
+              <p class="cover-count" id="coverCount"></p>
+              <button class="btn-foil" type="button" data-go="next">Tap anywhere to open</button>
+            </div>
+          </div>
+          <div class="face back"></div>
+        </section>
+
+        <section class="leaf" data-name="story" data-title="Our promises" aria-label="Our promises">
+          <div class="face front page">
+            <div class="scroll">
+              <p class="eyebrow">Our vows</p>
+              <h2 tabindex="-1">Our promises</h2>
+              <p class="lede">Words we will say out loud in June, and have been living for a long time already.</p>
+              <div class="moments" id="moments"></div>
+            </div>
+          </div>
+          <div class="face back"></div>
+        </section>
+
+        <section class="leaf" data-name="story2" data-title="And to you" aria-label="And to you">
+          <div class="face front page">
+            <div class="scroll">
+              <p class="eyebrow">And to everyone here</p>
+              <h2 tabindex="-1">And to you</h2>
+              <p class="lede">You are part of this love story too.</p>
+              <div class="moments" id="moments2"></div>
+            </div>
+          </div>
+          <div class="face back"></div>
+        </section>
+
+        <section class="leaf" data-name="day" data-title="The day" aria-label="The day">
+          <div class="face front page">
+            <div class="scroll">
+              <p class="eyebrow">Chapter two</p>
+              <h2 tabindex="-1">The day</h2>
+              <dl class="facts">
+                <dt>Date</dt>
+                <dd class="big" data-bind="dateLong"></dd>
+                <dt>Time</dt>
+                <dd class="big" data-bind="time"></dd>
+                <dt>Place</dt>
+                <dd><strong data-bind="venueName"></strong><br><span data-bind="venueAddress"></span></dd>
+                <dt>Dress</dt>
+                <dd data-bind="dress"></dd>
+              </dl>
+              <h3>The day in frames</h3>
+              <div class="strip">
+                <ol id="schedule"></ol>
+              </div>
+              <div class="actions">
+                <a class="btn ghost" id="calLink" target="_blank" rel="noopener">Add to calendar</a>
+              </div>
+            </div>
+          </div>
+          <div class="face back"></div>
+        </section>
+
+        <section class="leaf" data-name="map" data-title="Finding us" aria-label="Finding us">
+          <div class="face front page">
+            <div class="scroll">
+              <p class="eyebrow">Chapter three</p>
+              <h2 tabindex="-1">Finding us</h2>
+              <p class="lede"><span data-bind="venueName"></span></p>
+              <figure class="map-frame">
+                <div class="map-view"><iframe id="mapEmbed" title="Map showing the wedding venue" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe></div>
+                <figcaption data-bind="venueAddress"></figcaption>
+              </figure>
+              <div class="actions">
+                <a class="btn" id="mapLink" target="_blank" rel="noopener">Open in Maps</a>
+                <a class="btn ghost" id="dirLink" target="_blank" rel="noopener">Get directions</a>
+              </div>
+              <h3>A few little details</h3>
+              <dl class="facts">
+                <dt>Questions</dt>
+                <dd>Need a hand with anything? Just send us a message—we’re happy to help.</dd>
+
+                <dt>Arriving</dt>
+                <dd>Plan a little extra time to arrive and settle in before the celebration begins. Travel details will follow.</dd>
+
+                <dt>Little ones</dt>
+                <dd>We’ll share the finer details with each family in their invitation.</dd>
+
+                <dt>Gifts</dt>
+                <dd>Having you with us is the greatest gift. Your love, laughter and a little dance are all we ask.</dd>
+              </dl>
+            </div>
+          </div>
+          <div class="face back"></div>
+        </section>
+
+        <section class="leaf" data-name="countdown" data-title="Countdown" aria-label="Countdown">
+          <div class="face front page">
+            <div class="scroll">
+              <p class="eyebrow">Chapter four</p>
+              <h2 tabindex="-1">Counting down to June</h2>
+              <div class="mounts" id="timer" role="timer" aria-label="Time until the wedding">
+                <div class="mount"><span class="num" id="cdD">0</span><span class="unit hand">days to go</span></div>
+                <div class="mount"><span class="num" id="cdH">00</span><span class="unit hand">hours</span></div>
+                <div class="mount"><span class="num" id="cdM">00</span><span class="unit hand">minutes</span></div>
+                <div class="mount"><span class="num" id="cdS">00</span><span class="unit hand">seconds</span></div>
+              </div>
+              <p class="cd-note" id="cdNote"></p>
+            </div>
+          </div>
+          <div class="face back"></div>
+        </section>
+
+        <section class="leaf" data-name="rsvp" data-title="RSVP" aria-label="RSVP">
+          <div class="face front page">
+            <div class="scroll">
+              <p class="eyebrow">Chapter five</p>
+              <h2 tabindex="-1">Will you join us?</h2>
+              <p class="lede">Kindly reply by <span data-bind="rsvpBy"></span>.</p>
+
+              <form id="rsvpForm" novalidate>
+                <div class="field">
+                  <label for="rName">Your name</label>
+                  <input id="rName" name="name" type="text" autocomplete="name" maxlength="80" required
+                    aria-describedby="err-name">
+                  <p class="err" id="err-name"></p>
+                </div>
+                <div class="field">
+                  <label for="rEmail">Email <span class="opt">(optional)</span></label>
+                  <input id="rEmail" name="email" type="email" autocomplete="email" maxlength="120"
+                    aria-describedby="err-email">
+                  <p class="err" id="err-email"></p>
+                </div>
+                <fieldset class="field" aria-describedby="err-attending">
+                  <legend class="legend">Your answer</legend>
+                  <div class="choices">
+                    <label class="choice"><input type="radio" name="attending" value="yes"><span>Joyfully
+                        accept</span></label>
+                    <label class="choice"><input type="radio" name="attending" value="no"><span>Regretfully
+                        decline</span></label>
+                  </div>
+                  <p class="err" id="err-attending"></p>
+                </fieldset>
+
+                <div id="yesFields" hidden>
+                  <div class="field">
+                    <label for="rGuests">Guests in your party, including you</label>
+                    <div class="stepper">
+                      <button type="button" id="gMinus" aria-label="One fewer guest">&minus;</button>
+                      <input id="rGuests" name="guests" type="number" inputmode="numeric" min="1" max="10" value="1"
+                        aria-describedby="err-guests">
+                      <button type="button" id="gPlus" aria-label="One more guest">+</button>
+                    </div>
+                    <p class="err" id="err-guests"></p>
+                  </div>
+                  <div class="field">
+                    <label for="rGuestNames">Names of your guests <span class="opt">(optional)</span></label>
+                    <textarea id="rGuestNames" name="guest_names" maxlength="300" style="min-height:76px"></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="rDiet">Dietary needs <span class="opt">(optional)</span></label>
+                    <input id="rDiet" name="dietary" type="text" maxlength="200">
+                  </div>
+                  <div class="field">
+                    <label for="rSong">A song that gets you dancing <span class="opt">(optional)</span></label>
+                    <input id="rSong" name="song" type="text" maxlength="120">
+                  </div>
+                </div>
+
+                <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" type="text"
+                      tabindex="-1" autocomplete="off"></label></div>
+                <p class="err" id="rsvpStatus" role="alert"></p>
+                <button class="btn" type="submit" id="rsvpBtn">Send RSVP</button>
+              </form>
+
+              <div class="done-box" id="rsvpDone" hidden>
+                <span class="stamp">RSVP received</span>
+                <h3 id="rsvpDoneTitle" style="margin:6px 0 0"></h3>
+                <p id="rsvpDoneText" class="lede"></p>
+                <div class="actions">
+                  <button class="btn ghost" type="button" id="rsvpAgain">Send another RSVP</button>
+                  <button class="btn" type="button" data-go="next">Leave a note</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="face back"></div>
+        </section>
+
+        <section class="leaf" data-name="messages" data-title="Message for the couple"
+          aria-label="Message for the couple">
+          <div class="face front page">
+            <div class="scroll">
+              <p class="eyebrow">Chapter six</p>
+              <h2 tabindex="-1">Message for the couple</h2>
+              <p class="lede">Write a note and it gets pinned into the album.</p>
+
+              <form id="noteForm" novalidate>
+                <div class="field">
+                  <label for="nName">Your name</label>
+                  <input id="nName" name="name" type="text" autocomplete="name" maxlength="60" required
+                    aria-describedby="err-nname">
+                  <p class="err" id="err-nname"></p>
+                </div>
+                <div class="field">
+                  <label for="nText">Your message</label>
+                  <textarea id="nText" name="message" maxlength="500" required aria-describedby="err-ntext"></textarea>
+                  <span class="count" id="nCount">0 / 500</span>
+                  <p class="err" id="err-ntext"></p>
+                </div>
+                <p class="err" id="noteStatus" role="alert"></p>
+                <button class="btn" type="submit" id="noteBtn">Pin to the album</button>
+              </form>
+
+              <h3>Notes in the album</h3>
+              <p class="wall-state" id="wallState" role="status">Loading messages…</p>
+              <button class="btn ghost" type="button" id="wallRetry" hidden>Try again</button>
+              <ul class="notes" id="notes"></ul>
+            </div>
+          </div>
+          <div class="face back"></div>
+        </section>
+
+        <section class="leaf" data-name="thanks" data-title="Thank you" aria-label="Thank you">
+          <div class="face front page">
+            <div class="scroll">
+              <p class="eyebrow">The last page</p>
+              <h2 tabindex="-1">Thank you</h2>
+              <p class="lede">For every message, every reply and every mile you travel. We will see you in <span
+                  data-bind="monthYear"></span>.</p>
+              <p class="thanks-sign hand"><span data-bind="names"></span></p>
+              <button class="btn ghost" type="button" data-go="0">Back to the invitation</button>
+            </div>
+          </div>
+          <div class="face back"></div>
+        </section>
+
+      </div>
+
+    </div>
+    <p class="spread-hint" id="spreadHint">Open the cover to discover the pages inside.</p>
+    <p class="mobile-sides" id="mobileSides" role="status" aria-live="polite" hidden></p>
+    <nav class="bar" aria-label="Album pages">
+      <button class="nav-btn" type="button" id="prevBtn" aria-label="Previous page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7" />
+        </svg>
+      </button>
+      <div class="pager">
+        <span class="pg-label" id="pageLabel" role="status" aria-live="polite"></span>
+        <div class="swipe-pager">
+          <button type="button" class="swipe-cue" id="cueBack" aria-label="Previous album page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 4-4 4 4 4"/></svg></button>
+          <div class="dots" id="dots"></div>
+          <button type="button" class="swipe-cue" id="cueNext" aria-label="Next album page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></button>
+        </div>
+      </div>
+      <button class="nav-btn" type="button" id="nextBtn" aria-label="Next page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+      <p class="mode" id="mode" hidden>Preview mode · Supabase not connected</p>
+    </nav>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <audio id="weddingMusic" preload="none"></audio>
+  <button id="musicToggle" class="music-toggle" type="button" aria-label="Play background music" aria-pressed="false">
+    <svg class="music-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12M9 8l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/><path class="music-slash" d="m3 3 18 18"/></svg>
+    <span id="musicLabel" class="music-sr">Music off</span>
+  </button>
+  <script src="music.js"></script>
+  <script src="loading.js"></script>
+  <script src="script.js"></script>
+
+  </body>
+
+</html>
