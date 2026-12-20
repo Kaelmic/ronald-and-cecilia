@@ -1,0 +1,11 @@
+{
+  "name": "wedding-admin-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "test:db": "node --test db.test.mjs",
+    "test:lib": "node --test lib.test.mjs"
+  },
+  "devDependencies": { "@electric-sql/pglite": "^0.3.0" }
+}
