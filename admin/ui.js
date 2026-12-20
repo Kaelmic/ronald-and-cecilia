@@ -158,6 +158,36 @@
   }
   function today() { return new Date().toISOString().slice(0, 10); }
 
+  /* ---------- Visible viewport, including the iPhone keyboard ---------- */
+  let viewportFrame = 0;
+  function updateDialogViewport() {
+    const viewport = window.visualViewport;
+    const root = document.documentElement;
+    root.style.setProperty("--admin-vv-height", (viewport ? viewport.height : window.innerHeight) + "px");
+    root.style.setProperty("--admin-vv-top", (viewport ? viewport.offsetTop : 0) + "px");
+  }
+  function fitDialogViewport() {
+    if (viewportFrame) return;
+    viewportFrame = requestAnimationFrame(() => {
+      viewportFrame = 0;
+      updateDialogViewport();
+      const input = document.activeElement;
+      if (!input || !input.matches("input,select,textarea")) return;
+      const body = input.closest("dialog[open] .dlg-body");
+      if (!body) return;
+      const field = input.getBoundingClientRect(), region = body.getBoundingClientRect();
+      if (field.bottom > region.bottom - 12) body.scrollTop += field.bottom - region.bottom + 12;
+      else if (field.top < region.top + 12) body.scrollTop -= region.top + 12 - field.top;
+    });
+  }
+  window.addEventListener("resize", fitDialogViewport);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", fitDialogViewport);
+    window.visualViewport.addEventListener("scroll", fitDialogViewport);
+  }
+  document.addEventListener("focusin", fitDialogViewport);
+  updateDialogViewport();
+
   /* ---------- Dialogs ---------- */
   function wireDialog(d) {
     if (d.dataset.wired) return;
@@ -181,9 +211,17 @@
     if (opts.actions) parts.push(h("footer", { class: "dlg-actions" }, opts.actions));
     dlg.append(...parts);
     dlg.onclose = opts.onclose || null;
+    // Give mobile users the complete form before they choose to open the keyboard.
+    const mobile = window.matchMedia("(max-width: 900px)").matches;
+    const first = opts.focus ? dlg.querySelector(opts.focus)
+      : mobile ? head.querySelector("h2") : dlg.querySelector("input,select,textarea");
+    if (first) {
+      if (first.tagName === "H2") first.tabIndex = -1;
+      first.setAttribute("autofocus", "");
+    }
+    updateDialogViewport();
     if (!dlg.open) dlg.showModal();
-    const first = opts.focus ? dlg.querySelector(opts.focus) : dlg.querySelector("input,select,textarea");
-    if (first) first.focus();
+    if (first) first.focus({ preventScroll: true });
     return dlg;
   }
   function closeDialog(dlg) { if (dlg.open) dlg.close(); }

@@ -177,3 +177,93 @@ dialog.drawer { margin: 0 0 0 auto; width: min(34rem, 100vw); height: 100dvh; ma
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } * { scroll-behavior: auto !important; transition: none !important; } }
 
 .guide summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; } .guide[open] summary { margin-bottom: .7rem; } .steps { padding-left: 1.4rem; }
+
+/* Mobile navigation and dialogs that fit above the on-screen keyboard. */
+.mobile-bar { display: none; }
+body:has(dialog[open]) { overflow: hidden; }
+dialog { min-height: 0; overflow: hidden; }
+dialog:not(.drawer):not(.nav-drawer) {
+  max-height: calc(var(--admin-vv-height, 100dvh) - 24px);
+}
+.dlg-head, .dlg-actions { flex: 0 0 auto; }
+.dlg-head { min-width: 0; }
+.dlg-head h2 { min-width: 0; overflow-wrap: anywhere; }
+.dlg-head h2:focus { outline: none; }
+.dlg-head .icon-btn { flex: none; }
+.dlg-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-block: 12px;
+}
+.dlg-body > form { min-width: 0; }
+#reauthForm.dlg-body { overflow: auto; }
+dialog.drawer {
+  position: fixed;
+  top: var(--admin-vv-top, 0px);
+  bottom: auto;
+  height: var(--admin-vv-height, 100dvh);
+  max-height: var(--admin-vv-height, 100dvh);
+}
+dialog.nav-drawer {
+  position: fixed;
+  inset: auto;
+  top: var(--admin-vv-top, 0px);
+  left: 0;
+  margin: 0;
+  width: min(21rem, calc(100vw - 32px));
+  height: var(--admin-vv-height, 100dvh);
+  max-height: var(--admin-vv-height, 100dvh);
+  border-radius: 0 20px 20px 0;
+  background: var(--plum-900);
+  color: #eadff3;
+}
+.nav-drawer .dlg-head { border-color: rgb(255 255 255 / 15%); }
+.nav-drawer .dlg-body { display: flex; flex-direction: column; padding: 1rem; }
+.nav-drawer nav { display: grid; gap: .35rem; width: 100%; overflow: visible; order: initial; }
+.mobile-nav-foot { margin-top: auto; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / 15%); }
+.nav-drawer .who { display: block; margin-bottom: .75rem; }
+.nav-drawer .sidebar-btn { width: 100%; }
+@media (max-width: 900px) {
+  .app > .sidebar { display: none; }
+  .mobile-bar {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: .7rem max(1rem, env(safe-area-inset-right)) .7rem max(1rem, env(safe-area-inset-left));
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .mobile-bar .icon-btn { width: 44px; min-height: 44px; flex: none; }
+  .mobile-brand { min-width: 0; display: grid; line-height: 1.35; }
+  .mobile-brand strong { font-family: var(--serif); color: var(--plum-900); }
+  .mobile-brand span { font-size: .85rem; color: var(--ink-soft); }
+  dialog:not(.drawer):not(.nav-drawer) {
+    position: fixed;
+    inset: auto;
+    top: calc(var(--admin-vv-top, 0px) + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    width: calc(100vw - 24px);
+    max-width: 34rem;
+    max-height: calc(var(--admin-vv-height, 100dvh) - 24px);
+    border-radius: 18px;
+  }
+  dialog.wide:not(.drawer):not(.nav-drawer) { max-width: 62rem; }
+  .dlg-head { padding: .8rem 1rem; gap: .65rem; }
+  .dlg-head h2 { font-size: 1.1rem; }
+  .dlg-body { padding: 1rem; }
+  .dlg-actions {
+    gap: .5rem;
+    padding: .75rem 1rem max(.75rem, env(safe-area-inset-bottom));
+  }
+  .dlg-actions > .btn { flex: 1 1 8rem; min-width: 0; min-height: 44px; white-space: normal; padding: .6rem .8rem; }
+  dialog input, dialog select, dialog textarea { font-size: 16px; }
+}

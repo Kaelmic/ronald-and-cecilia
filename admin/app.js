@@ -12,6 +12,7 @@
   let current = null;
 
   function show(which) {
+    if (which !== "app") closeMobileNav();
     ["boot", "signin", "denied", "app"].forEach(id => { $(id).hidden = id !== which; });
   }
 
@@ -21,11 +22,40 @@
     ROUTES.forEach(r => nav.append(h("a", { href: "#" + r.id, class: "nav-link", dataset: { route: r.id } }, A.icon(r.icon), h("span", { text: r.label }))));
     const out = $("navSignOut"); A.clear(out); out.append(A.icon("logout"), h("span", { text: "Sign out" }));
   }
+  const mobileLayout = window.matchMedia("(max-width: 900px)");
+  function closeMobileNav() {
+    A.closeDialog($("mobileNav"));
+    $("navToggle").setAttribute("aria-expanded", "false");
+  }
+  function openMobileNav() {
+    if (!mobileLayout.matches || $("app").hidden) return;
+    A.closeMenu();
+    const links = h("nav", { "aria-label": "Sections" }, ROUTES.map(r =>
+      h("a", { href: "#" + r.id, class: "nav-link", dataset: { route: r.id },
+        "aria-current": current === r.id ? "page" : null, onclick: closeMobileNav },
+        A.icon(r.icon), h("span", { text: r.label }))));
+    const foot = h("div", { class: "mobile-nav-foot" },
+      h("p", { class: "who", text: (A.state.user && A.state.user.email) || "" }),
+      A.button("Sign out", { kind: "sidebar-btn", icon: "logout", onclick: () => { closeMobileNav(); A.requestSignOut(); } }));
+    $("navToggle").setAttribute("aria-expanded", "true");
+    A.openDialog($("mobileNav"), {
+      title: "Wedding admin", className: "nav-drawer", body: [links, foot],
+      focus: ".nav-link[aria-current=page]", onclose: closeMobileNavState
+    });
+  }
+  function closeMobileNavState() {
+    $("navToggle").setAttribute("aria-expanded", "false");
+  }
+  $("navToggle").addEventListener("click", openMobileNav);
+  mobileLayout.addEventListener("change", () => { if (!mobileLayout.matches) closeMobileNav(); });
+
   function route() {
+    closeMobileNav();
     const id = (location.hash || "#overview").slice(1);
     const r = ROUTES.find(x => x.id === id) || ROUTES[0];
     if (current && A.views[current] && A.views[current].unmount) A.views[current].unmount();
     current = r.id;
+    $("mobileSection").textContent = r.label;
     document.querySelectorAll(".nav-link").forEach(a => { if (a.dataset.route === r.id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     document.title = r.label + " · Wedding admin";
     A.closeMenu();
