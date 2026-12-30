@@ -58,6 +58,88 @@
     $("#shell").inert = true;
     document.title = names + " Wedding Album";
 
+    // Each row starts at the given JPG number. Empty captions leave a plain border.
+    const printGroups = [
+        ["friendsPrints", 8, ["With love", "Always"]],
+        ["dayPrint", 10, ["Our June wedding"]],
+        ["albumPrints", 11, ["You & me", "", "My favourite smile", "", "Us, as we are"]],
+        ["album2Prints", 16, ["Side by side", "", "My person", "Every day", ""]],
+        ["memoriesPrints", 21, ["The little things", "Just because", "", "", "Better together"]],
+        ["memories2Prints", 26, ["Today", "Tomorrow", "Always", "Forever"]],
+        ["lastPrints", 31, ["You", "Us", "Me"]]
+    ];
+    const viewer = $("#viewer"), fullPhoto = $("img",viewer);
+    let currentPrint = 0;
+    const collection = [];
+    function registerPrint(button, src, caption) {
+        const image = $("img",button);
+        button.dataset.photo = src;
+        button.setAttribute("aria-label", "Enlarge " + image.alt);
+        image.addEventListener("error", () => {
+            button.hidden = true;
+            if (button.parentElement.matches(".polaroid")) button.parentElement.hidden = true;
+            if (button.matches(".timer-photo")) button.closest(".scroll").classList.remove("with-portrait");
+        });
+        collection.push({button,src,caption});
+        button.addEventListener("click", () => {
+            showPrint(collection.findIndex(item => item.button === button));
+            viewer.showModal();
+        });
+    }
+    function showPrint(index) {
+        currentPrint = (index + collection.length) % collection.length;
+        const item = collection[currentPrint];
+        fullPhoto.alt = $("img",item.button).alt;
+        fullPhoto.src = item.src;
+        $(".viewer-nav span", viewer).textContent = [item.caption, (currentPrint+1)+" / "+collection.length].filter(Boolean).join(" · ");
+    }
+    function stepPrint(direction) {
+        let i = currentPrint;
+        do {
+            i = (i + direction + collection.length) % collection.length;
+        } while (collection[i].button.hidden && i !== currentPrint);
+        showPrint(i);
+    }
+    $(".dismiss",viewer).onclick = () => viewer.close();
+    $(".viewer-nav button:first-child",viewer).onclick = () => stepPrint(-1);
+    $(".viewer-nav button:last-child",viewer).onclick = () => stepPrint(1);
+    viewer.addEventListener("click",e => { if(e.target === viewer) viewer.close(); });
+    viewer.addEventListener("keydown",e => {
+        if (["ArrowLeft","ArrowRight"].includes(e.key)) {
+            e.preventDefault();
+            stepPrint(e.key === "ArrowRight" ? 1 : -1);
+        }
+    });
+    let startTouch;
+    viewer.addEventListener("touchstart",e => {
+        startTouch = e.touches.length === 1 ? e.touches[0] : null;
+    },{passive:true});
+    viewer.addEventListener("touchend",e => {
+        if (!startTouch || window.visualViewport?.scale > 1) return;
+        const dx = e.changedTouches[0].clientX - startTouch.clientX;
+        const dy = e.changedTouches[0].clientY - startTouch.clientY;
+        if (Math.abs(dx) > Math.max(45, Math.abs(dy)*1.3)) stepPrint(dx < 0 ? 1 : -1);
+        startTouch = null;
+    },{passive:true});
+    fullPhoto.onerror = () => {
+        $(".viewer-nav span",viewer).textContent = "Photo unavailable";
+    };
+    function addPrint(button, number, caption) {
+        const image = new Image();
+        image.decoding = "async";
+        image.alt = names + " · photograph " + number;
+        button.append(image);
+        if (caption) button.append(el("span","hand",caption));
+        registerPrint(button, "images/" + number + ".jpg", caption);
+    }
+    // Only fetch the new JPGs as their spread opens.
+    function loadPrints(name) {
+        const face = faces.find(f => f.dataset.name === name);
+        $$("[data-photo]",face).forEach(button => {
+            const image = $("img",button);
+            if (!image.hasAttribute("src")) image.src = button.dataset.photo;
+        });
+    }
     const CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
     function photo(src, alt) {
     if (src) { const i = new Image(); i.src = src; i.alt = alt; i.decoding = "async"; i.className = "ph-img"; return i; }
@@ -71,12 +153,29 @@
     const prints = el("div", "moment-photos");
     (m.photos || [m.photo]).forEach((src, index) => {
         const fig = el("figure", "polaroid");
-        fig.append(el("span", "tape"), photo(src, m.caption + " — photo " + (index + 1)), el("figcaption", "hand", m.caption));
+        const tap = el("button","photo-tap");
+        tap.type = "button";
+        tap.append(photo(src, m.caption + " — photo " + (index + 1)));
+        registerPrint(tap, src, m.caption);
+        fig.append(el("span", "tape"), tap, el("figcaption", "hand", m.caption));
         prints.append(fig);
     });
     wrap.append(prints, el("p", "moment-text", m.text));
     $(mi < Math.ceil(CONFIG.story.length / 2) ? "#moments" : "#moments2").append(wrap);
     });
+    for (const [id, first, captions] of printGroups) {
+        captions.forEach((caption,i) => {
+            const button = el("button","photo-tap print");
+            button.type = "button";
+            $("#" + id).append(button);
+            addPrint(button,first+i,caption);
+        });
+    }
+    const portrait = $(".timer-photo");
+    portrait.closest(".scroll").classList.add("with-portrait");
+    addPrint(portrait,30,"");
+    collection.sort((a,b) => a.src.localeCompare(b.src,"en",{numeric:true}));
+
     CONFIG.schedule.forEach((s) => {
     const li = el("li"); li.append(el("span", "t", s.time), el("span", "w", s.title));
     $("#schedule").append(li);
@@ -187,9 +286,9 @@
     book.replaceChildren(...leaves, castL, castR);
     const N = leaves.length;
     leaves.forEach(l => { l._t = 0; });
-    const pageNames = ["cover", "story", "day", "countdown", "messages"];
-    const pageTitles = ["Cover", "Our promises", "The day & the map", "Countdown & RSVP", "Messages & thank you"];
-    const aliases = { cover: 0, story: 1, story2: 1, day: 2, map: 2, countdown: 3, rsvp: 3, messages: 4, thanks: 4 };
+    const pageNames = ["cover","story","day","album","memories","countdown","messages"];
+    const pageTitles = ["Cover","Our promises","The day & the map","A little more of us","Little joys","Countdown & RSVP","Messages & thank you"];
+    const aliases = Object.fromEntries(faces.map((face,i) => [face.dataset.name, Math.ceil(i/2)]));
     const prevBtn = $("#prevBtn"), nextBtn = $("#nextBtn"), dots = $("#dots");
     const cueBack = $("#cueBack"), cueNext = $("#cueNext");
     const reduced = matchMedia("(prefers-reduced-motion:reduce)");
@@ -319,6 +418,7 @@
     $("#spreadHint").textContent = cur === 0 ? "Open the cover to discover the pages inside." : small() ? "Swipe left to read on. Swipe right to go back." : "Swipe or drag left to turn forward; right to turn back.";
     updateSideLabel();
     if (window.WeddingIntro && window.WeddingIntro.tapToOpen) window.WeddingIntro.tapToOpen(cur === 0);   // back on the cover: it waits for a tap
+    vis.forEach(loadPrints);
     if (vis.includes("map")) loadMap();
     if (vis.includes("messages") && !messagesLoaded) loadMessages();
     if (opts.focus !== false && wasInside) requestAnimationFrame(() => {
@@ -371,10 +471,15 @@
     document.addEventListener("click", e => {
     const b = e.target.closest("[data-go]"); if (!b) return;
     const v = b.dataset.go;
+    if (v === "rsvp") {
+        setPage(aliases.rsvp, { side:"right", instant:true, focus:false });
+        $(".face[data-name=rsvp] h2").focus({preventScroll:true});
+        return;
+    }
     setPage(v === "next" ? cur + 1 : v === "prev" ? cur - 1 : parseInt(v, 10));
     });
     document.addEventListener("keydown", e => {
-    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.target.closest("input,textarea,select,[contenteditable]")) return;
+    if (viewer.open || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.target.closest("input,textarea,select,[contenteditable]")) return;
     if (e.key === "ArrowRight") { e.preventDefault(); setPage(cur + 1, { focus: false }); }
     if (e.key === "ArrowLeft") { e.preventDefault(); setPage(cur - 1, { focus: false }); }
     });
@@ -456,7 +561,7 @@
     let phoneSwipe=null;
     viewport.addEventListener("touchstart",e=>{
       phoneSwipe=null;
-      if(e.touches.length!==1 || running.size || camQ.length || interactive(e.target))return;
+      if(e.touches.length!==1 || running.size || camQ.length || (interactive(e.target) && !e.target.closest(".photo-tap")))return;
       const t=e.touches[0];
       phoneSwipe={id:t.identifier,x:t.clientX,y:t.clientY,lastX:t.clientX,lastY:t.clientY,axis:null};
     },{passive:true});
@@ -501,7 +606,7 @@
     viewport.addEventListener("dragstart", e => { if (e.target.closest("img")) e.preventDefault(); });
     window.addEventListener("hashchange", () => {
     const name = location.hash.slice(1), i = aliases[name];
-    if (i != null) setPage(i, { focus: false, hash: false, instant: true, force: true, side: ["story2", "map", "rsvp", "thanks"].includes(name) ? "right" : "left" });
+    if (i != null) setPage(i, { focus: false, hash: false, instant: true, force: true, side: ["story2", "map", "album2", "memories2", "rsvp", "thanks"].includes(name) ? "right" : "left" });
     });
     // Rotating a phone or resizing keeps the reader on the same page.
     window.addEventListener("resize", () => { camQ = []; measure(); paintBook(); updateSideLabel(); });

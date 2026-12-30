@@ -22,7 +22,7 @@
   <link href="loading.css" rel="stylesheet">
   <link href="responsive.css" rel="stylesheet">
   <link href="cover-vines.css" rel="stylesheet">
-  <link href="album.css" rel="stylesheet">
+  <link href="album.css?v=photos1" rel="stylesheet">
 
 </head>
 
@@ -377,6 +377,7 @@
               <h2 tabindex="-1">And to you</h2>
               <p class="lede">You are part of this love story too.</p>
               <div class="moments" id="moments2"></div>
+              <div class="prints" id="friendsPrints"></div>
             </div>
           </div>
           <div class="face back"></div>
@@ -397,6 +398,7 @@
                 <dt>Dress</dt>
                 <dd data-bind="dress"></dd>
               </dl>
+              <div class="prints single-print" id="dayPrint"></div>
               <h3>The day in frames</h3>
               <div class="strip">
                 <ol id="schedule"></ol>
@@ -452,9 +454,58 @@
           <div class="face back"></div>
         </section>
 
+        <section class="leaf" data-name="album" data-title="A little more of us" aria-label="A little more of us">
+          <div class="face front page">
+            <div class="scroll">
+              <p class="eyebrow">Our album · 01 / 04</p>
+              <h2 tabindex="-1">A little more of us</h2>
+              <div class="print-nav"><span>Tap a photo to enlarge</span><button type="button" data-go="rsvp">Skip to RSVP</button></div>
+              <div class="prints" id="albumPrints"></div>
+            </div>
+          </div>
+          <div class="face back"></div>
+        </section>
+
+        <section class="leaf" data-name="album2" data-title="Just the two of us" aria-label="Just the two of us">
+          <div class="face front page">
+            <div class="scroll">
+              <p class="eyebrow">Our album · 02 / 04</p>
+              <h2 tabindex="-1">Just the two of us</h2>
+              <div class="print-nav"><span>Tap a photo to enlarge</span><button type="button" data-go="rsvp">Skip to RSVP</button></div>
+              <div class="prints" id="album2Prints"></div>
+            </div>
+          </div>
+          <div class="face back"></div>
+        </section>
+
+        <section class="leaf" data-name="memories" data-title="Little joys" aria-label="Little joys">
+          <div class="face front page">
+            <div class="scroll">
+              <p class="eyebrow">Our album · 03 / 04</p>
+              <h2 tabindex="-1">Little joys</h2>
+              <div class="print-nav"><span>Tap a photo to enlarge</span><button type="button" data-go="rsvp">Skip to RSVP</button></div>
+              <div class="prints" id="memoriesPrints"></div>
+            </div>
+          </div>
+          <div class="face back"></div>
+        </section>
+
+        <section class="leaf" data-name="memories2" data-title="All our tomorrows" aria-label="All our tomorrows">
+          <div class="face front page">
+            <div class="scroll">
+              <p class="eyebrow">Our album · 04 / 04</p>
+              <h2 tabindex="-1">All our tomorrows</h2>
+              <div class="print-nav"><span>Tap a photo to enlarge</span><button type="button" data-go="rsvp">Skip to RSVP</button></div>
+              <div class="prints" id="memories2Prints"></div>
+            </div>
+          </div>
+          <div class="face back"></div>
+        </section>
+
         <section class="leaf" data-name="countdown" data-title="Countdown" aria-label="Countdown">
           <div class="face front page">
             <div class="scroll">
+              <button class="timer-photo photo-tap" type="button" aria-label="Enlarge countdown photograph"></button>
               <p class="eyebrow">Chapter four</p>
               <h2 tabindex="-1">Counting down to June</h2>
               <div class="mounts" id="timer" role="timer" aria-label="Time until the wedding">
@@ -586,6 +637,8 @@
               <h2 tabindex="-1">Thank you</h2>
               <p class="lede">For every message, every reply and every mile you travel. We will see you in <span
                   data-bind="monthYear"></span>.</p>
+              <div class="prints final-prints" id="lastPrints"></div>
+              <p class="closing-line">And so, our forever begins.<br>With love,</p>
               <p class="thanks-sign hand"><span data-bind="names"></span></p>
               <button class="btn ghost" type="button" data-go="0">Back to the invitation</button>
             </div>
@@ -629,9 +682,18 @@
     <svg class="music-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12M9 8l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/><path class="music-slash" d="m3 3 18 18"/></svg>
     <span id="musicLabel" class="music-sr">Music off</span>
   </button>
+  <dialog id="viewer" aria-label="Wedding photographs">
+    <button type="button" class="dismiss" aria-label="Close photo">×</button>
+    <img alt="">
+    <div class="viewer-nav">
+      <button type="button" aria-label="Previous photo">‹</button>
+      <span aria-live="polite"></span>
+      <button type="button" aria-label="Next photo">›</button>
+    </div>
+  </dialog>
   <script src="music.js"></script>
   <script src="loading.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=photos1"></script>
 
   </body>
 
