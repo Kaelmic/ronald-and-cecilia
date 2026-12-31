@@ -6,7 +6,30 @@
    Going back to the cover later shows it with "Tap to open"; it no longer opens by itself. */
 (() => {
   "use strict";
-  const INTRO_SETTINGS = { crackMs: 700, unfoldMs: 4800, coverAtMs: 10000, leaveMs: 2800, photoHoldMs: 10800 };   /* from the tap on the cover: the invitation's last line has appeared by about 8.8s, it stays 2 more seconds, then the cover turns */
+  const INTRO_SETTINGS = { crackMs: 600, unfoldMs: 5500, coverAtMs: 9000, leaveMs: 2800, photoHoldMs: 8600 };   /* from the tap on the cover: the invitation's last line has appeared by about 8.8s, it stays 2 more seconds, then the cover turns */
+  // The opening shower and the slower drift both sit under the flaps.
+  function addPetals(coverStage) {
+    const layer = document.createElement("div");
+    layer.className = "intro-petals";
+    layer.setAttribute("aria-hidden", "true");
+    const count = window.innerWidth < 760 ? 18 : 24;
+    for (let i = 0; i < count; i++) {
+      const petal = document.createElement("span");
+      const side = i % 2 ? 1 : -1;
+      const duration = 22 + Math.random() * 10;
+      const distance = i % 5 === 0 ? 8 + Math.random()*15 : 25 + Math.random()*20;
+      petal.style.left = (50 + side * distance) + "%";
+      petal.style.width = (9 + Math.random() * 10) + "px";
+      petal.style.animationDuration = duration + "s";
+      petal.style.animationDelay = -duration * (i + Math.random()) / count + "s";
+      petal.style.setProperty("--flutter", (6 + Math.random() * 5) + "s");
+      petal.style.setProperty("--sway", -side * (9 + Math.random() * 15) + "px");
+      layer.append(petal);
+    }
+    coverStage.append(layer);
+    return layer;
+  }
+
   window.WeddingIntro = {
     start({ names, onComplete }) {
       const loader = document.getElementById("loader"),
@@ -18,6 +41,7 @@
         book = document.getElementById("book");
       const status = document.getElementById("introStatus");
       const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      let petals;
       const T = INTRO_SETTINGS;
       loader.style.setProperty("--crack", T.crackMs + "ms");
       loader.style.setProperty("--unfold", T.unfoldMs + "ms");
@@ -161,6 +185,7 @@
         bookCover.classList.add("revealed");
         loader.inert = true;
         loader.classList.add("done");
+        petals?.remove();
         wait(() => { loader.hidden = true; }, T.leaveMs + 100);
         scheduleEntry();
         if (photo.complete && photo.naturalWidth) wait(() => requestAnimationFrame(develop), 500);
@@ -189,7 +214,10 @@
           throwCrumbs();
           if (navigator.vibrate) navigator.vibrate(14);
         });
-        wait(() => loader.classList.add("opening"), T.crackMs);   // then the sides carry the halves away
+        wait(() => {
+          loader.classList.add("opening");
+          if (!reduce) petals = addPetals(coverStage);
+        }, T.crackMs);   // then the sides carry the halves away
         wait(showCover, T.coverAtMs);
       });
 

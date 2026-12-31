@@ -10,7 +10,7 @@
     locale: "en-GB",
     timeZone: "Europe/Malta",
     venue: { name: "Verdi St. George’s Bay Marina", address: "Ceremony and reception at the same venue", mapUrl: "" }, // paste a Google Maps link to show the button
-    dressCode: "Wear what you feel comfortable in. No set colour for guests.",
+    dressCode: "Come as you feel comfortable. There is no specific colour requirement for guests.",
     rsvpBy: "2027-04-30",
     schedule: [
         { time: "18:00", title: "Wedding ceremony" },
@@ -18,9 +18,9 @@
         { time: "23:00", title: "Celebration ends" }
     ],
     story: [
-        { caption: "To be your home", text: "Wherever life takes us, I will be the place you can rest, the hand you reach for in the dark, and the voice that says it will be alright.", photos: ["images/2.webp", "images/3.webp"] },
-        { caption: "To choose you daily", text: "Not only on the easy days. On the tired ones, the quiet ones, the ordinary Tuesdays too. Love, for us, is a decision we keep making.", photos: ["images/4.webp", "images/5.jpg"] },
-        { caption: "To you, our people", text: "We promise a night full of love, laughter and dancing, because every one of you helped us become who we are.", photos: ["images/6.webp", "images/7.webp"] }
+        { caption: "TO ALWAYS BE YOUR HOME", text: "Wherever life takes us, may we always find comfort in each other, strength in one another, and a place to call home.", photos: ["images/2.webp", "images/3.webp"] },
+        { caption: "TO CHOOSE YOU, EVERY DAY", text: "Through the exciting days, the quiet moments and everything in between, may we continue to choose kindness, patience, laughter and love.", photos: ["images/4.webp", "images/5.jpg"] },
+        { caption: "TO THE PEOPLE WE HOLD DEAR", text: "Every beautiful love story is made even more special by the people who surround it. Thank you for being part of our journey and for sharing in the memories that brought us here.", photos: ["images/6.webp", "images/7.webp"] }
     ],
     // From Supabase: Project Settings > API. Leave both empty to run in preview mode.
     supabase: { url: "https://pczeqibqrfxqkuryaktu.supabase.co", anonKey: "sb_publishable_aBNdGDoh_HOefo_mNW6v_g_mrBiLggV" }
@@ -130,7 +130,9 @@
         image.alt = names + " · photograph " + number;
         button.append(image);
         if (caption) button.append(el("span","hand",caption));
-        registerPrint(button, "images/" + number + ".jpg", caption);
+        const extension = number <= 7 ? ".webp" : ".jpg";
+
+        registerPrint(button, "images/" + number + extension, caption);
     }
     // Only fetch the new JPGs as their spread opens.
     function loadPrints(name) {
@@ -173,7 +175,7 @@
     }
     const portrait = $(".timer-photo");
     portrait.closest(".scroll").classList.add("with-portrait");
-    addPrint(portrait,30,"");
+    addPrint(portrait,1,"");
     collection.sort((a,b) => a.src.localeCompare(b.src,"en",{numeric:true}));
 
     CONFIG.schedule.forEach((s) => {

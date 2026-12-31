@@ -484,7 +484,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 55%;
+    object-position: center top;
     opacity: 0;
     filter: blur(8px) sepia(.7) saturate(.1) contrast(.45) brightness(1.7);
     transition: filter 3s ease, opacity 3s ease;
@@ -578,6 +578,13 @@
     font-size: 27px;
     margin: 0;
     color: var(--hand, #74528d);
+}
+
+.invite-hand.hand {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 100;
+    font-style: italic;
+    letter-spacing: 0.02em;
 }
 
 .enter-album {
@@ -1056,8 +1063,8 @@
 /* Slow cinematic pacing; edit these rules and INTRO_SETTINGS in loading.js. */
 .intro-cover.leaving{transition:opacity 2.2s ease,transform 2.4s ease;}
 .intro-cover .cover-inner>*,.invitation-intro.opening .intro-cover .cover-inner>*{transition-duration:3s,3.4s;}
-.invitation-intro.opening .intro-cover .cover-inner>:nth-child(1){transition-delay:1.5s;}
-.invitation-intro.opening .intro-cover .cover-inner>:nth-child(2){transition-delay:2.4s;}
+.invitation-intro.opening .intro-cover .cover-inner>:nth-child(1){transition-delay:1.8s;}
+.invitation-intro.opening .intro-cover .cover-inner>:nth-child(2){transition-delay:2.8s;}
 .invitation-intro.opening .intro-cover .cover-inner>:nth-child(3){transition-delay:3.8s;}
 .invitation-intro.opening .intro-cover .cover-inner>:nth-child(4){transition-delay:4.8s;}
 .invitation-intro.opening .intro-cover .cover-inner>:nth-child(5){transition-delay:5.6s;}
@@ -1153,4 +1160,76 @@
         transition-delay: 0s !important;
         animation: none !important;
     }
+}
+
+#introPhoto {
+    object-position: center center;
+    transform: translateY(5%) scale(1.1);
+}
+/* Drifting petals on the revealed cover only */
+.intro-cover > .intro-petals {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    contain: strict;
+    container-type: size;
+    animation: wedding-shower 3.8s cubic-bezier(.16,.68,.26,1) both;
+}
+
+.intro-petals > span {
+    --edge: #a571ad;
+    --heart: #efcbee;
+    position: absolute;
+    top: -36px;
+    aspect-ratio: 1;
+    animation: wedding-petal-fall linear infinite;
+}
+
+.intro-petals > span:nth-child(3n) {
+    --edge: #cb839e;
+    --heart: #ffe2e6;
+}
+
+.intro-petals > span:nth-child(3n + 1) {
+    --edge: #9072ba;
+    --heart: #e4d1ff;
+}
+
+.intro-petals > span::before {
+    content: "";
+    position: absolute;
+    inset: 0 14% 0 4%;
+    border-radius: 65% 35% 78% 20% / 48% 40% 60% 52%;
+    background:
+        linear-gradient(122deg, transparent 48%, #fff5 52%, transparent 58%),
+        radial-gradient(ellipse at 30% 16%, #fff8, transparent 54%),
+        linear-gradient(140deg, var(--heart) 25%, var(--edge));
+    box-shadow: inset -1px -1px 2px #773b7226, 1px 2px 3px #37133816;
+    animation: wedding-petal-flutter var(--flutter) ease-in-out infinite alternate;
+    animation-delay: inherit;
+}
+
+@keyframes wedding-shower {
+    from { opacity: 0; transform: translateY(-12%) scaleX(.56); }
+    to { opacity: 1; transform: translateY(0) scaleX(1); }
+}
+
+@keyframes wedding-petal-fall {
+    0% { transform: translateY(0); opacity: 0; }
+    9%, 84% { opacity: .8; }
+    100% { transform: translateY(calc(100cqh + 72px)); opacity: 0; }
+}
+
+@keyframes wedding-petal-flutter {
+    0% { transform: translateX(0) rotate(-52deg) scaleX(.78); }
+    40% { transform: translateX(var(--sway)) rotate(36deg) scaleX(.36); }
+    75% { transform: translateX(0) rotate(110deg) scaleX(1); }
+    100% { transform: translateX(calc(-1 * var(--sway))) rotate(153deg) scaleX(.64); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-cover > .intro-petals { display: none; }
 }
