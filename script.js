@@ -19,7 +19,7 @@
     ],
     story: [
         { caption: "To be your home", text: "Wherever life takes us, I will be the place you can rest, the hand you reach for in the dark, and the voice that says it will be alright.", photos: ["images/2.webp", "images/3.webp"] },
-        { caption: "To choose you daily", text: "Not only on the easy days. On the tired ones, the quiet ones, the ordinary Tuesdays too. Love, for us, is a decision we keep making.", photos: ["images/4.webp", "images/5.webp"] },
+        { caption: "To choose you daily", text: "Not only on the easy days. On the tired ones, the quiet ones, the ordinary Tuesdays too. Love, for us, is a decision we keep making.", photos: ["images/4.webp", "images/5.jpg"] },
         { caption: "To you, our people", text: "We promise a night full of love, laughter and dancing, because every one of you helped us become who we are.", photos: ["images/6.webp", "images/7.webp"] }
     ],
     // From Supabase: Project Settings > API. Leave both empty to run in preview mode.
