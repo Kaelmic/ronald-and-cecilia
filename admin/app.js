@@ -103,6 +103,7 @@
     const email = $("siEmail").value.trim(), pw = $("siPassword").value, btn = $("siSubmit");
     $("signinError").textContent = "";
     if (!email || !pw) { $("signinError").textContent = "Please type your email and password."; return; }
+    $("siPassword").value = "";
     btn.disabled = true; btn.textContent = "Signing in…";
     try { A.explicitSignOut = false; await A.signIn(email, pw); await enter(); }
     catch (err) { $("signinError").textContent = err.message; }
@@ -129,7 +130,9 @@
     e.preventDefault();
     const btn = $("raSubmit"); btn.disabled = true;
     try {
-      const user = await A.signIn($("raEmail").value.trim(), $("raPassword").value);
+      const pw = $("raPassword").value;
+      $("raPassword").value = "";
+      const user = await A.signIn($("raEmail").value.trim(), pw);
       if (!(await A.isAdmin())) { $("reauth").close(); reauthResolve && reauthResolve(); return enterDenied(); }
       $("reauth").close(); A.state.user = user;
       if (reauthResolve) { reauthResolve(); reauthResolve = null; }
